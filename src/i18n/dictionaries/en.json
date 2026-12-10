@@ -7,7 +7,11 @@
     "tools": "Tools",
     "howItWorks": "How it works",
     "privacy": "Privacy",
-    "languageLabel": "Language"
+    "languageLabel": "Language",
+    "home": "Dossier home",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main"
   },
   "home": {
     "pill": "Private by design: your files never leave your device",
@@ -17,13 +21,15 @@
     "ctaSecondary": "See how it works",
     "heroCard": {
       "summary": "{count} files · {size}",
-      "status": "Under 1 MB, ready to upload"
+      "status": "Under 1 MB, ready to upload",
+      "label": "Example: three photos become one PDF under 1 MB",
+      "result": "Result"
     },
     "toolsTitle": "Choose a tool",
     "tools": {
       "imagesToPdf": { "title": "Images to PDF", "body": "Put photos and scans into one PDF, in the order you want." },
       "merge": { "title": "Merge PDFs", "body": "Join several PDFs into a single document." },
-      "shrink": { "title": "Shrink to a size", "body": "Compress a file to fit under the limit a website asks for, like 1 MB." },
+      "shrink": { "title": "Shrink to a size", "body": "Compress a file to fit under the limit a website asks for, like 1 MB." },
       "convert": { "title": "Convert images", "body": "Switch between PNG, JPG and WebP." }
     },
     "howTitle": "How it works",
@@ -31,7 +37,8 @@
       "add": "Add your files",
       "size": "Pick the size you need",
       "download": "Download. Nothing is uploaded."
-    }
+    },
+    "howStepLabel": "Step"
   },
   "footer": {
     "note": "© 2026 Dossier · Files are processed on your device."

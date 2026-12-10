@@ -7,7 +7,11 @@
     "tools": "Outils",
     "howItWorks": "Comment ça marche",
     "privacy": "Confidentialité",
-    "languageLabel": "Langue"
+    "languageLabel": "Langue",
+    "home": "Accueil Dossier",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "mainNav": "Principal"
   },
   "home": {
     "pill": "Confidentiel par conception : vos fichiers ne quittent jamais votre appareil",
@@ -17,13 +21,15 @@
     "ctaSecondary": "Voir comment ça marche",
     "heroCard": {
       "summary": "{count} fichiers · {size}",
-      "status": "Moins de 1 Mo, prêt à envoyer"
+      "status": "Moins de 1 Mo, prêt à envoyer",
+      "label": "Exemple : trois photos deviennent un PDF de moins de 1 Mo",
+      "result": "Résultat"
     },
     "toolsTitle": "Choisissez un outil",
     "tools": {
       "imagesToPdf": { "title": "Images en PDF", "body": "Regroupez photos et scans dans un seul PDF, dans l’ordre voulu." },
       "merge": { "title": "Fusionner des PDF", "body": "Assemblez plusieurs PDF en un seul document." },
-      "shrink": { "title": "Réduire à une taille", "body": "Compressez un fichier pour qu’il passe sous la limite demandée, par exemple 1 Mo." },
+      "shrink": { "title": "Réduire à une taille", "body": "Compressez un fichier pour qu’il passe sous la limite demandée, par exemple 1 Mo." },
       "convert": { "title": "Convertir des images", "body": "Passez de PNG, JPG ou WebP à un autre format." }
     },
     "howTitle": "Comment ça marche",
@@ -31,7 +37,8 @@
       "add": "Ajoutez vos fichiers",
       "size": "Choisissez la taille voulue",
       "download": "Téléchargez. Rien n’est envoyé."
-    }
+    },
+    "howStepLabel": "Étape"
   },
   "footer": {
     "note": "© 2026 Dossier · Les fichiers sont traités sur votre appareil."

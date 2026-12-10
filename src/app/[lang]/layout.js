@@ -4,6 +4,8 @@ import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { lang } from "next/root-params";
 import { locales, defaultLocale } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 import "../globals.css";
 
 // next/font downloads the fonts at build time and serves them from our own
@@ -47,7 +49,11 @@ export default async function RootLayout({ children }) {
   const locale = await getLocale();
   return (
     <html lang={locale} className={`${bricolage.variable} ${dmSans.variable}`}>
-      <body>{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        <Nav />
+        <div className="flex-1">{children}</div>
+        <Footer />
+      </body>
     </html>
   );
 }
