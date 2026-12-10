@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "prebuild": "npm run check:i18n",
+    "predev": "node scripts/copy-pdfjs-assets.mjs",
+    "prebuild": "npm run check:i18n && node scripts/copy-pdfjs-assets.mjs",
     "check:i18n": "node scripts/check-dictionaries.mjs",
     "start": "next start",
     "lint": "eslint",
@@ -18,6 +19,7 @@
     "negotiator": "^1.1.0",
     "next": "16.5.1",
     "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

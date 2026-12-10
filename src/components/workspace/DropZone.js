@@ -6,7 +6,7 @@
 import { useId, useState } from "react";
 import { Plus, Upload } from "lucide-react";
 
-export default function DropZone({ accept, onFiles, title, hint, addMoreLabel, compact = false }) {
+export default function DropZone({ accept, onFiles, title, hint, addMoreLabel, compact = false, multiple = true }) {
   const inputId = useId();
   const hintId = useId();
   const [dragging, setDragging] = useState(false);
@@ -33,7 +33,7 @@ export default function DropZone({ accept, onFiles, title, hint, addMoreLabel, c
     <input
       id={inputId}
       type="file"
-      multiple
+      multiple={multiple}
       accept={accept}
       aria-describedby={hintId}
       className="peer sr-only"

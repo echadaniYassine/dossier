@@ -6,7 +6,7 @@ import { formatSize } from "@/lib/format-size";
 
 const PRESETS_KB = [500, 1000, 2000];
 
-export default function TargetSize({ enabled, onToggle, valueKb, onChange, labels, locale, disabled }) {
+export default function TargetSize({ enabled, onToggle, valueKb, onChange, labels, locale, disabled, alwaysOn = false }) {
   const titleId = useId();
   const hintId = useId();
   const fieldId = useId();
@@ -18,10 +18,12 @@ export default function TargetSize({ enabled, onToggle, valueKb, onChange, label
           <p id={titleId} className="text-sm font-medium">{labels.targetSize}</p>
           <p id={hintId} className="text-sm text-muted">{labels.targetHint}</p>
         </div>
-        <Switch checked={enabled} onChange={onToggle} labelledBy={titleId} describedBy={hintId} disabled={disabled} />
+        {!alwaysOn && (
+          <Switch checked={enabled} onChange={onToggle} labelledBy={titleId} describedBy={hintId} disabled={disabled} />
+        )}
       </div>
 
-      {enabled && (
+      {(enabled || alwaysOn) && (
         <div className="mt-4 space-y-3">
           <label htmlFor={fieldId} className="sr-only">{labels.targetField}</label>
           <div className="flex items-center rounded-2xl border border-muted bg-surface focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand">

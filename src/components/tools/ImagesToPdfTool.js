@@ -3,7 +3,7 @@
 // the files only exist in the browser. The page around it stays a Server
 // Component and just passes the translated labels in as props.
 import { useState } from "react";
-import { ChevronDown, FileText, Lock } from "lucide-react";
+import { ChevronDown, FileText, Layers, Lock } from "lucide-react";
 import DropZone from "@/components/workspace/DropZone";
 import FileGrid from "@/components/workspace/FileGrid";
 import OptionGroup from "@/components/workspace/OptionGroup";
@@ -14,7 +14,7 @@ import ResultCard from "@/components/workspace/ResultCard";
 import TargetMissCard from "@/components/workspace/TargetMissCard";
 import ErrorNote from "@/components/workspace/ErrorNote";
 import { useFileList } from "@/components/workspace/useFileList";
-import { usePdfJob } from "@/components/tools/usePdfJob";
+import { useWorkerJob } from "@/components/workspace/useWorkerJob";
 import { suggestTarget } from "@/lib/pdf/suggest-target";
 import { formatSize } from "@/lib/format-size";
 import { plural } from "@/lib/plural";
@@ -22,9 +22,13 @@ import { t } from "@/lib/t";
 
 const ACCEPTED = ["image/png", "image/jpeg", "image/webp"];
 
+// Turbopack bundles the worker file it finds in this exact expression.
+const createWorker = () =>
+  new Worker(new URL("../../workers/images-to-pdf.worker.js", import.meta.url), { type: "module" });
+
 export default function ImagesToPdfTool({ locale, ws, labels, job: jobLabels }) {
   const { items, add, remove, moveTo, clear } = useFileList();
-  const job = usePdfJob();
+  const job = useWorkerJob(createWorker);
   const [pageSize, setPageSize] = useState("a4");
   const [orientation, setOrientation] = useState("auto");
   const [margin, setMargin] = useState("small");
@@ -60,11 +64,11 @@ export default function ImagesToPdfTool({ locale, ws, labels, job: jobLabels }) 
   }
 
   function create(targetBytes = limitBytes) {
-    job.start(
-      items.map((item) => item.file),
-      { pageSize, orientation, margin },
-      targetBytes || null
-    );
+    job.start({
+      files: items.map((item) => item.file),
+      settings: { pageSize, orientation, margin },
+      targetBytes: targetBytes || null,
+    });
   }
 
   function applySuggested(bytes) {
@@ -80,7 +84,16 @@ export default function ImagesToPdfTool({ locale, ws, labels, job: jobLabels }) 
   // ----- Result screen -----
   if (job.state.status === "done") {
     return (
-      <ResultCard result={job.state} labels={jobLabels} locale={locale} onStartOver={startOver} onBack={job.reset} />
+      <ResultCard
+        result={job.state}
+        labels={jobLabels}
+        locale={locale}
+        fileName={jobLabels.fileName}
+        next={{ href: `/${locale}/tools/merge-pdfs`, icon: Layers, title: jobLabels.nextTitle, link: jobLabels.nextLink }}
+        onStartOver={startOver}
+        onBack={job.reset}
+        backLabel={jobLabels.editSettings}
+      />
     );
   }
 

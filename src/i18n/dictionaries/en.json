@@ -127,6 +127,31 @@
     "keepSettings": "Keep my settings",
     "decodeError": "We couldn’t open {name}. It may be damaged, or a format this browser can’t read. Remove it and try again.",
     "unknownError": "Something went wrong while building the PDF. Try with fewer or smaller files.",
-    "fileName": "dossier.pdf"
+    "fileName": "dossier.pdf",
+    "beforeAfter": "{before} → {after} · {percent} smaller",
+    "passwordError": "{name} is protected by a password, so we can’t open it. Remove the password with the app that created it, then try again.",
+    "corruptError": "We couldn’t read {name}. The PDF may be damaged.",
+    "alreadyUnderTitle": "Already under {size}",
+    "alreadyUnderBody": "{name} is {fileSize}, so there’s nothing to shrink. You can upload the original as it is.",
+    "chooseAnother": "Choose another file",
+    "starting": "Opening your files…",
+    "readyImageTitle": "Your image is ready"
+  },
+  "shrink": {
+    "title": "Shrink to a size",
+    "description": "Compress an image or a PDF to fit under the limit a website asks for. Files stay on your device.",
+    "dropTitle": "Drop an image or a PDF here, or choose a file",
+    "dropHint": "PNG, JPG, WebP or PDF · nothing is uploaded",
+    "replace": "Choose a different file",
+    "onlyOne": "Shrink works on one file at a time. We kept {name}.",
+    "pdfNoteTitle": "How PDFs are shrunk",
+    "pdfNote": "Each page is turned into an image, then put back into a PDF. The file gets much smaller, but you won’t be able to select or search its text anymore.",
+    "imageNote": "The result is a JPG image. Transparent areas become white.",
+    "create": "Shrink file",
+    "nextTitle": "Need to put several photos in one PDF?",
+    "nextLink": "Images to PDF",
+    "targetHint": "The result will be smaller than this",
+    "selected": "Your file",
+    "unknownError": "Something went wrong while shrinking {name}. Try again, or try a smaller file."
   }
 }

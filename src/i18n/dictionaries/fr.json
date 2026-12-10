@@ -127,6 +127,31 @@
     "keepSettings": "Garder mes réglages",
     "decodeError": "Impossible d’ouvrir {name}. Le fichier est peut-être endommagé, ou dans un format que ce navigateur ne sait pas lire. Retirez-le et réessayez.",
     "unknownError": "Un problème est survenu pendant la création du PDF. Essayez avec moins de fichiers, ou des fichiers plus légers.",
-    "fileName": "dossier.pdf"
+    "fileName": "dossier.pdf",
+    "beforeAfter": "{before} → {after} · {percent} plus léger",
+    "passwordError": "{name} est protégé par un mot de passe : impossible de l’ouvrir. Retirez le mot de passe avec l’application qui l’a créé, puis réessayez.",
+    "corruptError": "Impossible de lire {name}. Le PDF est peut-être endommagé.",
+    "alreadyUnderTitle": "Déjà sous {size}",
+    "alreadyUnderBody": "{name} fait {fileSize} : rien à réduire. Vous pouvez envoyer l’original tel quel.",
+    "chooseAnother": "Choisir un autre fichier",
+    "starting": "Ouverture de vos fichiers…",
+    "readyImageTitle": "Votre image est prête"
+  },
+  "shrink": {
+    "title": "Réduire à une taille",
+    "description": "Compressez une image ou un PDF pour qu’il passe sous la limite demandée par un site. Les fichiers restent sur votre appareil.",
+    "dropTitle": "Déposez une image ou un PDF ici, ou choisissez un fichier",
+    "dropHint": "PNG, JPG, WebP ou PDF · rien n’est envoyé",
+    "replace": "Choisir un autre fichier",
+    "onlyOne": "La réduction se fait un fichier à la fois. Nous avons gardé {name}.",
+    "pdfNoteTitle": "Comment les PDF sont réduits",
+    "pdfNote": "Chaque page est transformée en image, puis remise dans un PDF. Le fichier devient beaucoup plus léger, mais vous ne pourrez plus sélectionner ni rechercher son texte.",
+    "imageNote": "Le résultat est une image JPG. Les zones transparentes deviennent blanches.",
+    "create": "Réduire le fichier",
+    "nextTitle": "Besoin de regrouper plusieurs photos dans un PDF ?",
+    "nextLink": "Images en PDF",
+    "targetHint": "Le résultat sera plus léger que cette taille",
+    "selected": "Votre fichier",
+    "unknownError": "Un problème est survenu pendant la réduction de {name}. Réessayez, ou essayez avec un fichier plus léger."
   }
 }

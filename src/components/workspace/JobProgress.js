@@ -7,7 +7,7 @@ function describe(progress, labels) {
   if (progress.phase === "optimize") return t(labels.optimizing, { pass: progress.pass });
   if (progress.phase === "prepare") return t(labels.preparing, progress);
   if (progress.phase === "build") return t(labels.building, progress);
-  return t(labels.preparing, { current: 1, total: "…" });
+  return labels.starting;
 }
 
 export default function JobProgress({ progress, labels, onCancel }) {
