@@ -19,7 +19,8 @@ Online forms for jobs, visas and universities often ask for "one PDF under 1 MB"
 | Merge PDFs | Join several PDFs into one and reorder them. A password-protected file is flagged, not silently skipped. |
 | Shrink to a size | Compress an image (PNG, JPG, WebP or HEIC) or a PDF to stay under a limit you pick (500 KB, 1 MB, 2 MB or your own). If the limit can't be reached, it says so and suggests the smallest size it can reach. HEIC photos always come out as JPG. |
 | Convert images | PNG, JPG and WebP, with a quality slider for the lossy formats. iPhone HEIC photos can be converted to any of the three. |
-
+| Organize a PDF | Rotate, reorder (buttons or drag) or remove pages, then save as one PDF or split into one PDF per page. Pages are copied as they are, so text stays selectable. |
+| PDF to images | Save every page as a JPG or PNG, at 150 dpi (screen) or 300 dpi (print). |
 ## How it works
 
 - **No upload.** Files are read with the File API, processed in a **Web Worker** and handed back as a local `blob:` download. I checked in the browser's Network tab on the live site: running all four tools sends only GET requests for the site's own pages and scripts, and none carries a body.

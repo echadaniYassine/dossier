@@ -11,6 +11,9 @@ function describe(progress, labels) {
   if (progress.phase === "build") return t(labels.building, progress);
   if (progress.phase === "merge") return t(labels.merging, progress);
   if (progress.phase === "convert") return t(labels.converting, progress);
+  if (progress.phase === "split") return t(labels.splitting, progress);
+  if (progress.phase === "organize") return labels.organizing;
+  if (progress.phase === "render") return t(labels.rendering, progress);
   return labels.starting;
 }
 

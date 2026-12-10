@@ -43,6 +43,14 @@
       "convert": {
         "title": "Convert images",
         "body": "Switch between PNG, JPG and WebP."
+      },
+      "organize": {
+        "title": "Organize a PDF",
+        "body": "Rotate, reorder or remove pages, or split a PDF into single pages."
+      },
+      "pdfToImages": {
+        "title": "PDF to images",
+        "body": "Save every page of a PDF as a JPG or PNG image."
       }
     },
     "howTitle": "How it works",
@@ -139,7 +147,10 @@
     "starting": "Opening your files…",
     "readyImageTitle": "Your image is ready",
     "merging": "Adding document {current} of {total}…",
-    "converting": "Converting image {current} of {total}…"
+    "converting": "Converting image {current} of {total}…",
+    "splitting": "Saving page {current} of {total}…",
+    "organizing": "Saving your PDF…",
+    "rendering": "Drawing page {current} of {total}…"
   },
   "shrink": {
     "title": "Shrink to a size",
@@ -193,7 +204,8 @@
     "downloadFile": "Download {name}",
     "unsupported": "This browser can’t create {format} files. Try Chrome, Edge or Firefox, or pick another format.",
     "nextTitle": "Need them in one PDF?",
-    "nextLink": "Images to PDF"
+    "nextLink": "Images to PDF",
+    "downloadAll": "Download all {count} files"
   },
   "notFound": {
     "title": "Page not found",
@@ -217,5 +229,75 @@
     "s5Body": "Open your browser’s developer tools, go to the Network tab, then use any tool. You will see the pages and scripts load, but no request carrying your file.",
     "s6Title": "About this project",
     "s6Body": "Dossier is a personal portfolio project. It isn’t affiliated with any website or administration, and we can’t guarantee that a given website will accept your file."
+  },
+  "organize": {
+    "title": "Organize a PDF",
+    "description": "Rotate, reorder or remove pages, or split a PDF into single pages. Files stay on your device.",
+    "dropTitle": "Drop a PDF here or choose a file",
+    "dropHint": "One PDF · nothing is uploaded",
+    "replace": "Choose a different PDF",
+    "onlyOne": "This tool works on one PDF at a time. We kept {name}.",
+    "loading": "Reading the pages…",
+    "pagesHeading": "Pages",
+    "keptOf": "{kept} of {total} pages",
+    "output": "Save as",
+    "single": "One PDF",
+    "split": "One PDF per page",
+    "note": "Pages are copied as they are: text stays selectable and nothing is re-compressed.",
+    "undo": "Undo all changes",
+    "create": "Save PDF",
+    "createSplit": {
+      "one": "Save {count} PDF",
+      "other": "Split into {count} PDFs"
+    },
+    "rotateLeft": "Rotate page {n} left",
+    "rotateRight": "Rotate page {n} right",
+    "moveEarlier": "Move page {n} earlier",
+    "moveLater": "Move page {n} later",
+    "removePage": "Remove page {n}",
+    "rotated": "Page {n} rotated to {deg}°",
+    "movedPage": "Page {n} moved to position {pos}",
+    "removedPage": "Page {n} removed",
+    "restored": "All pages restored, in their original order",
+    "readyTitle": "Your PDF is ready",
+    "splitReadyTitle": {
+      "one": "Your PDF is ready",
+      "other": "Your {count} PDFs are ready"
+    },
+    "downloadFile": "Download {name}",
+    "downloadAll": "Download all {count} files",
+    "nextTitle": "Need it under a size limit?",
+    "nextLink": "Shrink to a size",
+    "nextSplitTitle": "Need to put some pages back together?",
+    "nextSplitLink": "Merge PDFs",
+    "unknownError": "Something went wrong while saving {name}. Try again."
+  },
+  "pdfToImages": {
+    "title": "PDF to images",
+    "description": "Save every page of a PDF as a JPG or PNG image. Files stay on your device.",
+    "dropTitle": "Drop a PDF here or choose a file",
+    "dropHint": "One PDF · nothing is uploaded",
+    "replace": "Choose a different PDF",
+    "onlyOne": "This tool works on one PDF at a time. We kept {name}.",
+    "format": "Image format",
+    "resolution": "Resolution",
+    "screen": "150 dpi · screen",
+    "print": "300 dpi · print",
+    "jpgNote": "JPG makes smaller files, good for scans and photos. 150 dpi is enough for most online forms.",
+    "pngNote": "PNG keeps text sharp but makes bigger files. 150 dpi is enough for most online forms.",
+    "create": "Convert pages",
+    "createCount": {
+      "one": "Convert {count} page",
+      "other": "Convert {count} pages"
+    },
+    "readyTitle": {
+      "one": "Your image is ready",
+      "other": "Your {count} images are ready"
+    },
+    "downloadFile": "Download {name}",
+    "downloadAll": "Download all {count} files",
+    "nextTitle": "Need an image under a size limit?",
+    "nextLink": "Shrink to a size",
+    "unknownError": "Something went wrong while converting {name}. Try again, or choose the lower resolution."
   }
 }

@@ -1,12 +1,12 @@
 "use client";
 // "Convert images": PNG / JPG / WebP, with a quality setting for JPG and WebP.
 import { useId, useState } from "react";
-import { Info, Lock, Repeat } from "lucide-react";
+import { FileImage, Image as ImageIcon, Info, Lock, Repeat } from "lucide-react";
 import DropZone from "@/components/workspace/DropZone";
 import FileGrid from "@/components/workspace/FileGrid";
 import OptionGroup from "@/components/workspace/OptionGroup";
 import JobProgress from "@/components/workspace/JobProgress";
-import ConvertResults from "@/components/workspace/ConvertResults";
+import FilesResult from "@/components/workspace/FilesResult";
 import ErrorNote from "@/components/workspace/ErrorNote";
 import { useFileList } from "@/components/workspace/useFileList";
 import { useConvertJob } from "@/components/tools/useConvertJob";
@@ -53,11 +53,14 @@ export default function ConvertTool({ locale, ws, labels, job: jobLabels }) {
 
   if (job.state.status === "done") {
     return (
-      <ConvertResults
+      <FilesResult
         results={job.state.results}
+        title={plural(labels.readyTitle, job.state.results.length, locale)}
+        fileIcon={FileImage}
         labels={labels}
         jobLabels={jobLabels}
         locale={locale}
+        next={{ href: `/${locale}/tools/images-to-pdf`, icon: ImageIcon, title: labels.nextTitle, link: labels.nextLink }}
         onBack={job.reset}
         onStartOver={() => {
           job.reset();

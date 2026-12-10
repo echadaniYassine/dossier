@@ -1,6 +1,6 @@
 // Home (section 7.1): hero, "Choose a tool", "How it works".
 // Server Component: all text comes from the dictionary on the server.
-import { Image as ImageIcon, Layers, Lock, Repeat, Shrink } from "lucide-react";
+import { Image as ImageIcon, Images, LayoutGrid, Layers, Lock, Repeat, Shrink } from "lucide-react";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Pill from "@/components/ui/Pill";
@@ -17,6 +17,8 @@ export default async function HomePage() {
     { slug: "merge-pdfs", icon: Layers, ...home.tools.merge },
     { slug: "shrink", icon: Shrink, ...home.tools.shrink },
     { slug: "convert-images", icon: Repeat, ...home.tools.convert },
+    { slug: "organize-pdf", icon: LayoutGrid, ...home.tools.organize },
+    { slug: "pdf-to-images", icon: Images, ...home.tools.pdfToImages },
   ];
   const steps = [home.steps.add, home.steps.size, home.steps.download];
 
@@ -45,7 +47,7 @@ export default async function HomePage() {
         <h2 id="tools-title" className="text-section font-bold tracking-section">
           {home.toolsTitle}
         </h2>
-        <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {tools.map((tool) => (
             <li key={tool.slug}>
               <ToolCard href={`/${locale}/tools/${tool.slug}`} icon={tool.icon} title={tool.title} body={tool.body} />

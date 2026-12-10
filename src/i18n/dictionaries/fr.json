@@ -43,6 +43,14 @@
       "convert": {
         "title": "Convertir des images",
         "body": "Passez de PNG, JPG ou WebP à un autre format."
+      },
+      "organize": {
+        "title": "Organiser un PDF",
+        "body": "Pivotez, réordonnez ou supprimez des pages, ou séparez un PDF page par page."
+      },
+      "pdfToImages": {
+        "title": "PDF en images",
+        "body": "Enregistrez chaque page d’un PDF en image JPG ou PNG."
       }
     },
     "howTitle": "Comment ça marche",
@@ -139,7 +147,10 @@
     "starting": "Ouverture de vos fichiers…",
     "readyImageTitle": "Votre image est prête",
     "merging": "Ajout du document {current} sur {total}…",
-    "converting": "Conversion de l’image {current} sur {total}…"
+    "converting": "Conversion de l’image {current} sur {total}…",
+    "splitting": "Enregistrement de la page {current} sur {total}…",
+    "organizing": "Enregistrement de votre PDF…",
+    "rendering": "Rendu de la page {current} sur {total}…"
   },
   "shrink": {
     "title": "Réduire à une taille",
@@ -193,7 +204,8 @@
     "downloadFile": "Télécharger {name}",
     "unsupported": "Ce navigateur ne sait pas créer de fichiers {format}. Essayez Chrome, Edge ou Firefox, ou choisissez un autre format.",
     "nextTitle": "Besoin de les regrouper dans un PDF ?",
-    "nextLink": "Images en PDF"
+    "nextLink": "Images en PDF",
+    "downloadAll": "Tout télécharger ({count} fichiers)"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -217,5 +229,75 @@
     "s5Body": "Ouvrez les outils de développement de votre navigateur, allez dans l’onglet Réseau, puis utilisez un outil. Vous verrez les pages et les scripts se charger, mais aucune requête contenant votre fichier.",
     "s6Title": "À propos de ce projet",
     "s6Body": "Dossier est un projet personnel de portfolio. Il n’est lié à aucun site ni à aucune administration, et nous ne pouvons pas garantir qu’un site donné acceptera votre fichier."
+  },
+  "organize": {
+    "title": "Organiser un PDF",
+    "description": "Pivotez, réordonnez ou supprimez des pages, ou séparez un PDF page par page. Les fichiers restent sur votre appareil.",
+    "dropTitle": "Déposez un PDF ici ou choisissez un fichier",
+    "dropHint": "Un PDF · rien n’est envoyé",
+    "replace": "Choisir un autre PDF",
+    "onlyOne": "Cet outil traite un PDF à la fois. Nous avons gardé {name}.",
+    "loading": "Lecture des pages…",
+    "pagesHeading": "Pages",
+    "keptOf": "{kept} pages sur {total}",
+    "output": "Enregistrer en",
+    "single": "Un seul PDF",
+    "split": "Un PDF par page",
+    "note": "Les pages sont copiées telles quelles : le texte reste sélectionnable et rien n’est recompressé.",
+    "undo": "Annuler les modifications",
+    "create": "Enregistrer le PDF",
+    "createSplit": {
+      "one": "Enregistrer {count} PDF",
+      "other": "Séparer en {count} PDF"
+    },
+    "rotateLeft": "Pivoter la page {n} vers la gauche",
+    "rotateRight": "Pivoter la page {n} vers la droite",
+    "moveEarlier": "Avancer la page {n}",
+    "moveLater": "Reculer la page {n}",
+    "removePage": "Supprimer la page {n}",
+    "rotated": "Page {n} pivotée à {deg}°",
+    "movedPage": "Page {n} déplacée en position {pos}",
+    "removedPage": "Page {n} supprimée",
+    "restored": "Toutes les pages sont rétablies, dans leur ordre d’origine",
+    "readyTitle": "Votre PDF est prêt",
+    "splitReadyTitle": {
+      "one": "Votre PDF est prêt",
+      "other": "Vos {count} PDF sont prêts"
+    },
+    "downloadFile": "Télécharger {name}",
+    "downloadAll": "Tout télécharger ({count} fichiers)",
+    "nextTitle": "Besoin de passer sous une taille limite ?",
+    "nextLink": "Réduire à une taille",
+    "nextSplitTitle": "Besoin de rassembler certaines pages ?",
+    "nextSplitLink": "Fusionner des PDF",
+    "unknownError": "Un problème est survenu lors de l’enregistrement de {name}. Réessayez."
+  },
+  "pdfToImages": {
+    "title": "PDF en images",
+    "description": "Enregistrez chaque page d’un PDF en image JPG ou PNG. Les fichiers restent sur votre appareil.",
+    "dropTitle": "Déposez un PDF ici ou choisissez un fichier",
+    "dropHint": "Un PDF · rien n’est envoyé",
+    "replace": "Choisir un autre PDF",
+    "onlyOne": "Cet outil traite un PDF à la fois. Nous avons gardé {name}.",
+    "format": "Format d’image",
+    "resolution": "Résolution",
+    "screen": "150 dpi · écran",
+    "print": "300 dpi · impression",
+    "jpgNote": "Le JPG donne des fichiers plus légers, adaptés aux scans et aux photos. 150 dpi suffisent pour la plupart des formulaires en ligne.",
+    "pngNote": "Le PNG garde un texte net mais donne des fichiers plus lourds. 150 dpi suffisent pour la plupart des formulaires en ligne.",
+    "create": "Convertir les pages",
+    "createCount": {
+      "one": "Convertir {count} page",
+      "other": "Convertir {count} pages"
+    },
+    "readyTitle": {
+      "one": "Votre image est prête",
+      "other": "Vos {count} images sont prêtes"
+    },
+    "downloadFile": "Télécharger {name}",
+    "downloadAll": "Tout télécharger ({count} fichiers)",
+    "nextTitle": "Besoin d’une image sous une taille limite ?",
+    "nextLink": "Réduire à une taille",
+    "unknownError": "Un problème est survenu lors de la conversion de {name}. Réessayez, ou choisissez la résolution la plus basse."
   }
 }
