@@ -1,12 +1,15 @@
 "use client";
-// Thumbnails in the order they'll appear in the PDF. Move up / move down
-// buttons are the keyboard-friendly way to reorder (drag-and-drop comes in
-// milestone 3 as an extra, never the only way).
+// Files in the order they'll appear in the PDF.
+// Reorder with the move buttons (keyboard and touch friendly), or by dragging
+// a card with the mouse. Dragging is an extra, never the only way.
 // Mobile: a compact list (small thumbnail on the left, up/down arrows).
 // From sm (640px): a grid of cards (big thumbnail, left/right arrows).
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, X } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, ImageOff, X } from "lucide-react";
 import { formatSize } from "@/lib/format-size";
 import { t } from "@/lib/t";
+
+const DRAG_TYPE = "application/x-dossier-file";
 
 function IconButton({ label, onClick, disabled, children }) {
   return (
@@ -23,18 +26,58 @@ function IconButton({ label, onClick, disabled, children }) {
   );
 }
 
-export default function FileGrid({ items, locale, labels, onMove, onRemove }) {
+export default function FileGrid({ items, locale, labels, onMove, onRemove, disabled }) {
+  const [dragId, setDragId] = useState(null);
+  const [overIndex, setOverIndex] = useState(null);
+
   return (
     <ol className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {items.map((item, index) => {
         const name = item.file.name;
+        const isOver = overIndex === index && dragId !== item.id;
         return (
-          <li key={item.id} className="flex items-center overflow-hidden rounded-3xl border border-line bg-surface sm:flex-col sm:items-stretch">
+          <li
+            key={item.id}
+            draggable={!disabled}
+            onDragStart={(event) => {
+              event.dataTransfer.setData(DRAG_TYPE, item.id);
+              event.dataTransfer.effectAllowed = "move";
+              setDragId(item.id);
+            }}
+            onDragOver={(event) => {
+              if (!event.dataTransfer.types.includes(DRAG_TYPE)) return; // a file from the desktop: let the drop zone handle it
+              event.preventDefault();
+              setOverIndex(index);
+            }}
+            onDragLeave={() => setOverIndex(null)}
+            onDrop={(event) => {
+              const id = event.dataTransfer.getData(DRAG_TYPE);
+              if (!id) return;
+              event.preventDefault();
+              const dragged = items.find((entry) => entry.id === id);
+              if (dragged) onMove(dragged, index);
+              setOverIndex(null);
+            }}
+            onDragEnd={() => {
+              setDragId(null);
+              setOverIndex(null);
+            }}
+            className={`flex items-center overflow-hidden rounded-3xl border bg-surface sm:flex-col sm:items-stretch ${
+              item.broken ? "border-danger" : isOver ? "border-brand" : "border-line"
+            } ${dragId === item.id ? "opacity-50" : ""} ${disabled ? "" : "sm:cursor-grab"}`}
+          >
             <div className="relative aspect-square w-20 shrink-0 bg-canvas sm:aspect-4/3 sm:w-full">
-              {/* A local preview (blob: URL), so next/image doesn't apply here. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.url} alt="" loading="lazy" decoding="async" className="size-full object-contain" />
-              <span className="absolute top-1.5 left-1.5 flex size-7 sm:top-3 sm:left-3 sm:size-8 items-center justify-center rounded-full bg-highlight font-heading text-sm font-bold text-ink">
+              {item.url && (
+                /* A local thumbnail (blob: URL), so next/image doesn't apply here. */
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img src={item.url} alt="" draggable={false} className="size-full object-contain" />
+              )}
+              {item.broken && (
+                <span className="flex size-full items-center justify-center text-danger">
+                  <ImageOff aria-hidden="true" className="size-6" strokeWidth={2} />
+                </span>
+              )}
+              <span className="absolute top-1.5 left-1.5 flex size-7 items-center justify-center rounded-full bg-highlight font-heading text-sm font-bold text-ink sm:top-3 sm:left-3 sm:size-8">
                 <span className="sr-only">{t(labels.page, { n: "" })}</span>
                 {index + 1}
               </span>
@@ -44,15 +87,15 @@ export default function FileGrid({ items, locale, labels, onMove, onRemove }) {
                 <p className="truncate font-medium" title={name}>{name}</p>
                 <p className="text-sm text-muted tabular-nums">{formatSize(item.file.size, locale)}</p>
               </div>
-              <IconButton label={t(labels.moveUp, { name })} onClick={() => onMove(item, -1)} disabled={index === 0}>
+              <IconButton label={t(labels.moveUp, { name })} onClick={() => onMove(item, index - 1)} disabled={disabled || index === 0}>
                 <ChevronUp aria-hidden="true" className="size-5 sm:hidden" strokeWidth={2} />
                 <ChevronLeft aria-hidden="true" className="hidden size-5 sm:block" strokeWidth={2} />
               </IconButton>
-              <IconButton label={t(labels.moveDown, { name })} onClick={() => onMove(item, 1)} disabled={index === items.length - 1}>
+              <IconButton label={t(labels.moveDown, { name })} onClick={() => onMove(item, index + 1)} disabled={disabled || index === items.length - 1}>
                 <ChevronDown aria-hidden="true" className="size-5 sm:hidden" strokeWidth={2} />
                 <ChevronRight aria-hidden="true" className="hidden size-5 sm:block" strokeWidth={2} />
               </IconButton>
-              <IconButton label={t(labels.remove, { name })} onClick={() => onRemove(item)}>
+              <IconButton label={t(labels.remove, { name })} onClick={() => onRemove(item)} disabled={disabled}>
                 <X aria-hidden="true" className="size-5" strokeWidth={2} />
               </IconButton>
             </div>

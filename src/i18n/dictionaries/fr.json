@@ -102,5 +102,31 @@
     "targetHint": "Garder le PDF sous une taille limite",
     "targetField": "Taille maximale en Ko",
     "create": "Créer le PDF"
+  },
+  "job": {
+    "optimizing": "Recherche de la meilleure qualité pour respecter votre limite… (essai {pass})",
+    "preparing": "Préparation de la page {current} sur {total}…",
+    "building": "Ajout de la page {current} sur {total} au PDF…",
+    "cancel": "Annuler",
+    "cancelled": "Annulé. Vos fichiers et réglages n’ont pas changé.",
+    "readyTitle": "Votre PDF est prêt",
+    "pages": {
+      "one": "{count} page",
+      "other": "{count} pages"
+    },
+    "underLimit": "Sous votre limite de {size}",
+    "download": "Télécharger",
+    "startOver": "Recommencer",
+    "editSettings": "Revenir à mes fichiers",
+    "nothingUploaded": "Rien n’a été envoyé.",
+    "nextTitle": "Besoin de le fusionner avec un autre PDF ?",
+    "nextLink": "Fusionner des PDF",
+    "missTitle": "Impossible d’atteindre cette taille",
+    "missBody": "Impossible de descendre sous {target} sans rendre le texte difficile à lire. Essayez {suggest}.",
+    "useSuggested": "Utiliser {suggest}",
+    "keepSettings": "Garder mes réglages",
+    "decodeError": "Impossible d’ouvrir {name}. Le fichier est peut-être endommagé, ou dans un format que ce navigateur ne sait pas lire. Retirez-le et réessayez.",
+    "unknownError": "Un problème est survenu pendant la création du PDF. Essayez avec moins de fichiers, ou des fichiers plus légers.",
+    "fileName": "dossier.pdf"
   }
 }

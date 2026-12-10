@@ -102,5 +102,31 @@
     "targetHint": "Keep the PDF under a size limit",
     "targetField": "Maximum size in KB",
     "create": "Create PDF"
+  },
+  "job": {
+    "optimizing": "Finding the best quality to fit your limit… (try {pass})",
+    "preparing": "Preparing page {current} of {total}…",
+    "building": "Adding page {current} of {total} to the PDF…",
+    "cancel": "Cancel",
+    "cancelled": "Cancelled. Your files and settings are unchanged.",
+    "readyTitle": "Your PDF is ready",
+    "pages": {
+      "one": "{count} page",
+      "other": "{count} pages"
+    },
+    "underLimit": "Under your {size} limit",
+    "download": "Download",
+    "startOver": "Start over",
+    "editSettings": "Back to my files",
+    "nothingUploaded": "Nothing was uploaded.",
+    "nextTitle": "Need to merge it with another PDF?",
+    "nextLink": "Merge PDFs",
+    "missTitle": "We couldn’t reach that size",
+    "missBody": "We couldn’t get below {target} without making the text hard to read. Try {suggest}.",
+    "useSuggested": "Use {suggest}",
+    "keepSettings": "Keep my settings",
+    "decodeError": "We couldn’t open {name}. It may be damaged, or a format this browser can’t read. Remove it and try again.",
+    "unknownError": "Something went wrong while building the PDF. Try with fewer or smaller files.",
+    "fileName": "dossier.pdf"
   }
 }

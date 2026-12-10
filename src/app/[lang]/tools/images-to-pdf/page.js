@@ -25,7 +25,7 @@ export default async function ImagesToPdfPage() {
         title={dict.imagesToPdf.title}
         description={dict.imagesToPdf.description}
       />
-      <ImagesToPdfTool locale={locale} ws={dict.workspace} labels={dict.imagesToPdf} />
+      <ImagesToPdfTool locale={locale} ws={dict.workspace} labels={dict.imagesToPdf} job={dict.job} />
     </main>
   );
 }
