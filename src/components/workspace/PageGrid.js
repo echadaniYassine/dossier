@@ -98,7 +98,7 @@ export default function PageGrid({ pages, labels, onRotate, onMove, onRemove, di
               ) : (
                 <span className="block size-full animate-pulse rounded-xl bg-line" aria-hidden="true" />
               )}
-              <span className="absolute top-1.5 inset-s-1.5 flex h-7 min-w-7 items-center justify-center rounded-full bg-highlight px-2 font-heading text-sm font-bold text-ink">
+              <span className="absolute top-1.5 inset-s-1.5 flex h-7 min-w-7 items-center justify-center rounded-full bg-highlight px-2 font-heading text-sm font-bold text-highlight-ink">
                 {index + 1}
               </span>
             </div>

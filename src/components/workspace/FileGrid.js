@@ -95,7 +95,7 @@ export default function FileGrid({ items, locale, labels, onMove, onRemove, disa
                   <ImageOff aria-hidden="true" className="size-6" strokeWidth={2} />
                 </span>
               )}
-              <span className="absolute top-1.5 inset-s-1.5 flex size-7 items-center justify-center rounded-full bg-highlight font-heading text-sm font-bold text-ink sm:top-3 sm:inset-s-3 sm:size-8">
+              <span className="absolute top-1.5 inset-s-1.5 flex size-7 items-center justify-center rounded-full bg-highlight font-heading text-sm font-bold text-highlight-ink sm:top-3 sm:inset-s-3 sm:size-8">
                 <span className="sr-only">{t(labels.page, { n: "" })}</span>
                 {index + 1}
               </span>

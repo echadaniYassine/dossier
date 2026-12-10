@@ -12,7 +12,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "mainNav": "Main",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "darkTheme": "Dark theme"
   },
   "home": {
     "pill": "Private by design: your files never leave your device",
@@ -226,7 +227,7 @@
     "s3Title": "No tracking",
     "s3Body": "Dossier uses no analytics, no advertising and no third-party scripts. The fonts are served from this site, not from Google.",
     "s4Title": "One cookie, for your language",
-    "s4Body": "If you choose a language with the language switch, it is saved in a cookie named NEXT_LOCALE for one year, so the site opens in your language next time. It is the only cookie, and it contains only the language code: “en”, “fr” or “ar”.",
+    "s4Body": "If you choose a language with the language switch, it is saved in a cookie named NEXT_LOCALE for one year, so the site opens in your language next time. It is the only cookie, and it contains only the language code: “en”, “fr” or “ar”. If you switch between light and dark, that choice is saved in your browser’s local storage (“light” or “dark”). It never leaves your device.",
     "s5Title": "Check it yourself",
     "s5Body": "Open your browser’s developer tools, go to the Network tab, then use any tool. You will see the pages and scripts load, but no request carrying your file.",
     "s6Title": "About this project",

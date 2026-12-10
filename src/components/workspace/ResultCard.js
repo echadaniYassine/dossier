@@ -25,7 +25,7 @@ export default function ResultCard({ result, labels, locale, fileName, title, be
   return (
     <div className="mx-auto max-w-160 space-y-6 pb-14">
       <section aria-labelledby="result-title" className="rounded-hero border border-line bg-surface p-6 text-center md:p-10">
-        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-highlight text-ink">
+        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-highlight text-highlight-ink">
           <Check aria-hidden="true" className="size-8" strokeWidth={2.5} />
         </span>
         <h2 id="result-title" ref={headingRef} tabIndex={-1} className="mt-5 text-section font-bold tracking-section focus:outline-none">{title ?? labels.readyTitle}</h2>

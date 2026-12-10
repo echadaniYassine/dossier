@@ -64,7 +64,7 @@ export default async function HomePage() {
         <ol className="mt-6 grid gap-6 md:grid-cols-3">
           {steps.map((step, index) => (
             <li key={step} className="flex items-center gap-4 rounded-3xl border border-line bg-surface p-6">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-highlight font-heading text-xl font-bold text-ink">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-highlight font-heading text-xl font-bold text-highlight-ink">
                 <span className="sr-only">{home.howStepLabel} </span>
                 {index + 1}
               </span>

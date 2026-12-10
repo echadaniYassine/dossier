@@ -19,7 +19,7 @@ export default function OptionGroup({ legend, name, options, value, onChange, di
               onChange={() => onChange(option.value)}
               className="peer sr-only"
             />
-            <span className="flex min-h-11 cursor-pointer items-center justify-center rounded-xl px-2 text-center text-sm font-medium text-muted peer-checked:bg-surface peer-checked:text-ink peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-brand">
+            <span className="flex min-h-11 cursor-pointer items-center justify-center rounded-xl px-2 text-center text-sm font-medium text-muted peer-checked:bg-raised peer-checked:text-ink peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-brand">
               {option.label}
             </span>
           </label>

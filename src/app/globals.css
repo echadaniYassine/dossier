@@ -3,20 +3,29 @@
 /*
   Design tokens from the approved Figma frames (section 6).
   This is the ONLY place hex values appear. In markup, use the token names:
-  bg-canvas, bg-surface, text-ink, text-muted, border-line, bg-brand,
-  text-brand-ink, bg-brand-soft, bg-highlight, text-danger.
+  bg-canvas, bg-surface, bg-raised, text-ink, text-muted, border-line, bg-brand,
+  text-brand-ink, bg-brand-soft, bg-highlight, text-highlight-ink, text-danger.
 */
 @theme {
-  --color-canvas: #f4f7f6;
-  --color-surface: #ffffff;
-  --color-ink: #0e1a2b;
-  --color-muted: #5a6778;
-  --color-line: #dce3e8;
-  --color-brand: #0b7a5b;
-  --color-brand-ink: #ffffff;
-  --color-brand-soft: #e3f4ee;
+  /*
+    Each color is light-dark(light value, dark value). The browser picks one
+    from `color-scheme` (set below): the system setting by default, or the
+    theme chosen with the switch. Markup never needs a `dark:` class.
+  */
+  --color-canvas: light-dark(#f4f7f6, #0d141c);
+  --color-surface: light-dark(#ffffff, #151e29);
+  /* The selected option in a segmented control: lifts off the track. */
+  --color-raised: light-dark(#ffffff, #263242);
+  --color-ink: light-dark(#0e1a2b, #e8eef3);
+  --color-muted: light-dark(#5a6778, #9aa8b6);
+  --color-line: light-dark(#dce3e8, #2a3644);
+  --color-brand: light-dark(#0b7a5b, #3ecf9a);
+  --color-brand-ink: light-dark(#ffffff, #04241a);
+  --color-brand-soft: light-dark(#e3f4ee, #123629);
   --color-highlight: #c8f169;
-  --color-danger: #c2352b;
+  /* Text on the lime highlight stays dark in both themes. */
+  --color-highlight-ink: #0e1a2b;
+  --color-danger: light-dark(#c2352b, #ff8a7d);
 
   /* Type scale from the Figma frames: size / line-height */
   --text-hero: 4rem; /* 64px */
@@ -53,6 +62,21 @@
 }
 
 @layer base {
+  /*
+    Light or dark: follow the system unless the theme switch saved a choice
+    (the small script in layout.js sets data-theme before the first paint).
+    color-scheme also themes scrollbars and native form controls.
+  */
+  :root {
+    color-scheme: light dark;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
   body {
     @apply bg-canvas font-sans text-ink antialiased;
   }

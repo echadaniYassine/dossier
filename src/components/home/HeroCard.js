@@ -38,7 +38,7 @@ export default function HeroCard({ dict, locale }) {
       </ul>
 
       <div className="my-4 flex justify-center" aria-hidden="true">
-        <span className="flex size-10 items-center justify-center rounded-full bg-highlight text-ink">
+        <span className="flex size-10 items-center justify-center rounded-full bg-highlight text-highlight-ink">
           <ArrowDown className="size-5" strokeWidth={2} />
         </span>
       </div>

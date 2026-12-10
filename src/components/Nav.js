@@ -1,10 +1,11 @@
 // Server Component (the default in the App Router): it reads the dictionary on
 // the server and only ships the two small interactive parts to the browser
-// (LanguageToggle and MobileMenu).
+// (LanguageToggle, ThemeToggle and MobileMenu).
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import Logo from "./Logo";
 import LanguageToggle from "./LanguageToggle";
 import MobileMenu from "./MobileMenu";
+import ThemeToggle from "./ThemeToggle";
 
 export default async function Nav() {
   const locale = await getLocale();
@@ -34,7 +35,11 @@ export default async function Nav() {
 
       <div className="flex items-center gap-3">
         <LanguageToggle current={locale} label={dict.nav.languageLabel} />
-        <MobileMenu links={links} openLabel={dict.nav.openMenu} closeLabel={dict.nav.closeMenu} />
+        {/* On phones the header is full, so the theme switch is in the menu. */}
+        <div className="hidden md:block">
+          <ThemeToggle label={dict.nav.darkTheme} />
+        </div>
+        <MobileMenu links={links} openLabel={dict.nav.openMenu} closeLabel={dict.nav.closeMenu} themeLabel={dict.nav.darkTheme} />
       </div>
     </header>
   );

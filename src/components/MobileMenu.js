@@ -2,8 +2,9 @@
 // Client Component: it keeps "open/closed" state. Only shown below md (768px).
 import { useEffect, useId, useState } from "react";
 import { Menu, X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
-export default function MobileMenu({ links, openLabel, closeLabel }) {
+export default function MobileMenu({ links, openLabel, closeLabel, themeLabel }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
@@ -42,6 +43,9 @@ export default function MobileMenu({ links, openLabel, closeLabel }) {
             </li>
           ))}
         </ul>
+        <div className="mt-1 border-t border-line pt-1">
+          <ThemeToggle label={themeLabel} showLabel />
+        </div>
       </div>
     </div>
   );

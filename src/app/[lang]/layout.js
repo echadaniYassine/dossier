@@ -7,6 +7,7 @@ import { locales, defaultLocale, localeDir } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "../globals.css";
 
 // next/font downloads the fonts at build time and serves them from our own
@@ -61,7 +62,13 @@ export default async function RootLayout({ children }) {
   const dict = await getDictionary();
   const fonts = [bricolage.variable, dmSans.variable, locale === "ar" && plexArabic.variable].filter(Boolean).join(" ");
   return (
-    <html lang={locale} dir={localeDir(locale)} className={fonts}>
+    // suppressHydrationWarning: the head script may add data-theme to <html>
+    // before React hydrates, and that difference is expected.
+    <html lang={locale} dir={localeDir(locale)} className={fonts} suppressHydrationWarning>
+      <head>
+        {/* Applies a saved light/dark choice before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         {/* First tab stop: lets keyboard users jump past the navigation. */}
         <a
