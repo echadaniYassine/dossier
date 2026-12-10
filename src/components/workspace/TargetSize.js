@@ -12,7 +12,7 @@ export default function TargetSize({ enabled, onToggle, valueKb, onChange, label
   const fieldId = useId();
 
   return (
-    <div className={disabled ? "opacity-50" : ""}>
+    <div>
       <div className="flex items-center justify-between gap-4">
         <div>
           <p id={titleId} className="text-sm font-medium">{labels.targetSize}</p>
@@ -36,7 +36,7 @@ export default function TargetSize({ enabled, onToggle, valueKb, onChange, label
               value={valueKb}
               disabled={disabled}
               onChange={(event) => onChange(Number(event.target.value))}
-              className="min-h-11 w-full min-w-0 rounded-2xl bg-transparent px-4 tabular-nums outline-none"
+              className="min-h-11 w-full min-w-0 rounded-2xl bg-transparent px-4 tabular-nums outline-none disabled:cursor-not-allowed"
             />
             <span className="pr-4 text-sm text-muted" aria-hidden="true">{locale === "fr" ? "Ko" : "KB"}</span>
           </div>
@@ -48,7 +48,7 @@ export default function TargetSize({ enabled, onToggle, valueKb, onChange, label
                 disabled={disabled}
                 aria-pressed={valueKb === kb}
                 onClick={() => onChange(kb)}
-                className="min-h-11 flex-1 rounded-full border border-muted/40 px-3 text-sm font-medium aria-pressed:border-brand aria-pressed:bg-brand-soft aria-pressed:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="min-h-11 flex-1 rounded-full border border-muted/40 px-3 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:border-brand aria-pressed:bg-brand-soft aria-pressed:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 {formatSize(kb * 1000, locale)}
               </button>

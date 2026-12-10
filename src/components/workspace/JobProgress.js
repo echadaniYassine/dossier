@@ -2,6 +2,8 @@
 // Replaces the "Create" button while the worker runs: a progress bar, a live
 // text that screen readers announce, and a Cancel button.
 import { t } from "@/lib/t";
+import { PRIMARY_ACTION, focusSoon } from "@/lib/focus-soon";
+import { useFocusOnMount } from "./useFocusOnMount";
 
 function describe(progress, labels) {
   if (progress.phase === "optimize") return t(labels.optimizing, { pass: progress.pass });
@@ -16,6 +18,8 @@ export default function JobProgress({ progress, labels, onCancel }) {
   // The search phase has no known end, so the bar is indeterminate (no value).
   const value = progress.total ? progress.current / progress.total : null;
   const text = describe(progress, labels);
+  // The Create button was just replaced by this panel: keep focus on Cancel.
+  const cancelRef = useFocusOnMount();
 
   return (
     <div className="space-y-3">
@@ -33,8 +37,9 @@ export default function JobProgress({ progress, labels, onCancel }) {
       </div>
       <p aria-live="polite" className="text-sm text-muted">{text}</p>
       <button
+        ref={cancelRef}
         type="button"
-        onClick={onCancel}
+        onClick={() => { onCancel(); focusSoon(PRIMARY_ACTION); }}
         className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-muted/40 bg-surface px-7 font-medium hover:border-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         {labels.cancel}

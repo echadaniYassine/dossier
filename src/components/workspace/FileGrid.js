@@ -4,17 +4,18 @@
 // a card with the mouse. Dragging is an extra, never the only way.
 // Mobile: a compact list (small thumbnail on the left, up/down arrows).
 // From sm (640px): a grid of cards (big thumbnail, left/right arrows).
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, ImageOff, X } from "lucide-react";
 import { formatSize } from "@/lib/format-size";
 import { t } from "@/lib/t";
 
 const DRAG_TYPE = "application/x-dossier-file";
 
-function IconButton({ label, onClick, disabled, children }) {
+function IconButton({ label, onClick, disabled, children, focusKey }) {
   return (
     <button
       type="button"
+      data-focus-key={focusKey}
       aria-label={label}
       title={label}
       onClick={onClick}
@@ -29,6 +30,23 @@ function IconButton({ label, onClick, disabled, children }) {
 export default function FileGrid({ items, locale, labels, onMove, onRemove, disabled, details, reorderable = true }) {
   const [dragId, setDragId] = useState(null);
   const [overIndex, setOverIndex] = useState(null);
+  // After a move button is pressed, the card re-renders in its new place.
+  // Keep focus on the same button of the same card, so keyboard users can
+  // press it again. If that button is now disabled (first or last place),
+  // focus the other arrow instead.
+  const pendingFocus = useRef(null);
+  useEffect(() => {
+    const pending = pendingFocus.current;
+    if (!pending) return;
+    pendingFocus.current = null;
+    const find = (dir) => document.querySelector(`[data-focus-key="${pending.id}-${dir}"]:not(:disabled)`);
+    (find(pending.dir) ?? find(pending.dir === "up" ? "down" : "up"))?.focus();
+  }, [items]);
+
+  function moveWithFocus(item, to, dir) {
+    pendingFocus.current = { id: item.id, dir };
+    onMove(item, to);
+  }
 
   return (
     <ol className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -91,11 +109,11 @@ export default function FileGrid({ items, locale, labels, onMove, onRemove, disa
               </div>
               {reorderable && (
                 <>
-                  <IconButton label={t(labels.moveUp, { name })} onClick={() => onMove(item, index - 1)} disabled={disabled || index === 0}>
+                  <IconButton label={t(labels.moveUp, { name })} focusKey={`${item.id}-up`} onClick={() => moveWithFocus(item, index - 1, "up")} disabled={disabled || index === 0}>
                     <ChevronUp aria-hidden="true" className="size-5 sm:hidden" strokeWidth={2} />
                     <ChevronLeft aria-hidden="true" className="hidden size-5 sm:block" strokeWidth={2} />
                   </IconButton>
-                  <IconButton label={t(labels.moveDown, { name })} onClick={() => onMove(item, index + 1)} disabled={disabled || index === items.length - 1}>
+                  <IconButton label={t(labels.moveDown, { name })} focusKey={`${item.id}-down`} onClick={() => moveWithFocus(item, index + 1, "down")} disabled={disabled || index === items.length - 1}>
                     <ChevronDown aria-hidden="true" className="size-5 sm:hidden" strokeWidth={2} />
                     <ChevronRight aria-hidden="true" className="hidden size-5 sm:block" strokeWidth={2} />
                   </IconButton>

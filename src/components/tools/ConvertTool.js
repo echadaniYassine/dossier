@@ -116,7 +116,7 @@ export default function ConvertTool({ locale, ws, labels, job: jobLabels }) {
                 {labels.pngNote}
               </p>
             ) : (
-              <div className={empty || running ? "opacity-50" : ""}>
+              <div>
                 <div className="flex items-baseline justify-between">
                   <label htmlFor={qualityId} className="text-sm font-medium">{labels.quality}</label>
                   <span className="font-heading font-semibold tabular-nums" aria-hidden="true">{quality}</span>
@@ -131,7 +131,7 @@ export default function ConvertTool({ locale, ws, labels, job: jobLabels }) {
                   disabled={empty || running}
                   aria-describedby={qualityHintId}
                   onChange={(event) => setQuality(Number(event.target.value))}
-                  className="mt-3 h-11 w-full cursor-pointer accent-brand"
+                  className="mt-3 h-11 w-full cursor-pointer accent-brand disabled:cursor-not-allowed disabled:opacity-50"
                 />
                 <p id={qualityHintId} className="text-sm text-muted">{labels.qualityHint}</p>
               </div>
@@ -151,6 +151,7 @@ export default function ConvertTool({ locale, ws, labels, job: jobLabels }) {
                 <button
                   type="button"
                   disabled={empty || Boolean(brokenFile)}
+                  data-primary-action
                   onClick={() => job.start(items.map((item) => item.file), format, quality / 100)}
                   className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-4 font-medium whitespace-nowrap text-brand-ink hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40"
                 >

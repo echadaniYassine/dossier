@@ -11,7 +11,8 @@
     "home": "Accueil Dossier",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
-    "mainNav": "Principal"
+    "mainNav": "Principal",
+    "skip": "Aller au contenu"
   },
   "home": {
     "pill": "Confidentiel par conception : vos fichiers ne quittent jamais votre appareil",
@@ -53,7 +54,8 @@
     "howStepLabel": "Étape"
   },
   "footer": {
-    "note": "© 2026 Dossier · Les fichiers sont traités sur votre appareil."
+    "note": "© 2026 Dossier · Les fichiers sont traités sur votre appareil.",
+    "privacy": "Confidentialité"
   },
   "workspace": {
     "backToTools": "Tous les outils",
@@ -192,5 +194,28 @@
     "unsupported": "Ce navigateur ne sait pas créer de fichiers {format}. Essayez Chrome, Edge ou Firefox, ou choisissez un autre format.",
     "nextTitle": "Besoin de les regrouper dans un PDF ?",
     "nextLink": "Images en PDF"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "Cette page n’existe pas, ou elle a été déplacée.",
+    "home": "Retour à l’accueil",
+    "tools": "Voir tous les outils"
+  },
+  "privacy": {
+    "title": "Confidentialité",
+    "description": "Ce que deviennent vos fichiers sur Dossier : ils sont traités dans votre navigateur et ne sont jamais envoyés.",
+    "intro": "Dossier est conçu pour que vos documents restent chez vous. Voici exactement ce qui se passe, en termes simples.",
+    "s1Title": "Vos fichiers ne quittent jamais votre appareil",
+    "s1Body": "Les quatre outils fonctionnent dans votre navigateur, sur votre ordinateur ou votre téléphone. Quand vous ajoutez un fichier, votre navigateur le lit, le traite et crée lui-même le résultat. Vos fichiers ne sont jamais envoyés à un serveur : Dossier n’a aucune fonction d’envoi.",
+    "s2Title": "Ce que le site reçoit",
+    "s2Body": "Comme tout site web, notre hébergeur (Vercel) reçoit des informations techniques courantes quand votre navigateur charge les pages, comme votre adresse IP et le type de navigateur. C’est nécessaire pour afficher les pages, et cela ne contient jamais vos fichiers ni leurs noms.",
+    "s3Title": "Aucun suivi",
+    "s3Body": "Dossier n’utilise ni outil de statistiques, ni publicité, ni script tiers. Les polices sont servies par ce site, pas par Google.",
+    "s4Title": "Un seul cookie, pour la langue",
+    "s4Body": "Si vous choisissez une langue avec le sélecteur EN | FR, elle est enregistrée pendant un an dans un cookie nommé NEXT_LOCALE, pour que le site s’ouvre dans votre langue la prochaine fois. C’est le seul cookie, et il contient seulement « en » ou « fr ».",
+    "s5Title": "Vérifiez par vous-même",
+    "s5Body": "Ouvrez les outils de développement de votre navigateur, allez dans l’onglet Réseau, puis utilisez un outil. Vous verrez les pages et les scripts se charger, mais aucune requête contenant votre fichier.",
+    "s6Title": "À propos de ce projet",
+    "s6Body": "Dossier est un projet personnel de portfolio. Il n’est lié à aucun site ni à aucune administration, et nous ne pouvons pas garantir qu’un site donné acceptera votre fichier."
   }
 }

@@ -8,11 +8,14 @@ import { ArrowRight, Check, Download, FileText, RotateCcw } from "lucide-react";
 import { formatSize } from "@/lib/format-size";
 import { plural } from "@/lib/plural";
 import { t } from "@/lib/t";
+import { useFocusOnMount } from "./useFocusOnMount";
+import { FILE_INPUT, PRIMARY_ACTION, focusSoon } from "@/lib/focus-soon";
 
 const secondaryButton =
   "inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-muted/40 bg-surface px-7 font-medium hover:border-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 export default function ResultCard({ result, labels, locale, fileName, title, beforeBytes, next, onStartOver, onBack, backLabel }) {
+  const headingRef = useFocusOnMount();
   const underLimit = result.targetBytes && result.bytes <= result.targetBytes;
   const details = [formatSize(result.bytes, locale)];
   if (result.pages) details.push(plural(labels.pages, result.pages, locale));
@@ -24,7 +27,7 @@ export default function ResultCard({ result, labels, locale, fileName, title, be
         <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-highlight text-ink">
           <Check aria-hidden="true" className="size-8" strokeWidth={2.5} />
         </span>
-        <h2 id="result-title" className="mt-5 text-section font-bold tracking-section">{title ?? labels.readyTitle}</h2>
+        <h2 id="result-title" ref={headingRef} tabIndex={-1} className="mt-5 text-section font-bold tracking-section focus:outline-none">{title ?? labels.readyTitle}</h2>
 
         <div className="mt-6 flex items-center gap-3 rounded-2xl border border-line p-3 text-left">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand text-brand-ink">
@@ -63,11 +66,11 @@ export default function ResultCard({ result, labels, locale, fileName, title, be
             {labels.download}
           </a>
           {onBack && (
-            <button type="button" onClick={onBack} className={secondaryButton}>
+            <button type="button" onClick={() => { onBack(); focusSoon(PRIMARY_ACTION); }} className={secondaryButton}>
               {backLabel}
             </button>
           )}
-          <button type="button" onClick={onStartOver} className={secondaryButton}>
+          <button type="button" onClick={() => { onStartOver(); focusSoon(FILE_INPUT); }} className={secondaryButton}>
             <RotateCcw aria-hidden="true" className="size-4" strokeWidth={2} />
             {labels.startOver}
           </button>

@@ -32,7 +32,9 @@ export async function generateMetadata() {
   const dict = await getDictionary();
   return {
     // Replace with the real URL after the first Vercel deploy.
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+    metadataBase: new URL(
+      process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    ),
     title: dict.meta.title,
     description: dict.meta.description,
     alternates: {
@@ -47,11 +49,21 @@ export async function generateMetadata() {
 
 export default async function RootLayout({ children }) {
   const locale = await getLocale();
+  const dict = await getDictionary();
   return (
     <html lang={locale} className={`${bricolage.variable} ${dmSans.variable}`}>
       <body className="flex min-h-dvh flex-col">
+        {/* First tab stop: lets keyboard users jump past the navigation. */}
+        <a
+          href="#content"
+          className="sr-only rounded-full bg-ink font-medium text-surface focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-5 focus:py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        >
+          {dict.nav.skip}
+        </a>
         <Nav />
-        <div className="flex-1">{children}</div>
+        <div id="content" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </div>
         <Footer />
       </body>
     </html>

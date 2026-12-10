@@ -94,6 +94,7 @@ export default function MergeTool({ locale, ws, labels, job: jobLabels }) {
         <button
           type="button"
           disabled={items.length < 2 || Boolean(brokenFile)}
+          data-primary-action
           onClick={() => job.start({ files: items.map((item) => item.file) })}
           className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-4 font-medium whitespace-nowrap text-brand-ink hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40"
         >

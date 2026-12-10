@@ -6,11 +6,14 @@ import { ArrowRight, Check, Download, FileImage, Image as ImageIcon, RotateCcw }
 import { formatSize } from "@/lib/format-size";
 import { plural } from "@/lib/plural";
 import { t } from "@/lib/t";
+import { useFocusOnMount } from "./useFocusOnMount";
+import { FILE_INPUT, PRIMARY_ACTION, focusSoon } from "@/lib/focus-soon";
 
 const secondaryButton =
   "inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-muted/40 bg-surface px-7 font-medium hover:border-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 export default function ConvertResults({ results, labels, jobLabels, locale, onStartOver, onBack }) {
+  const headingRef = useFocusOnMount();
   return (
     <div className="mx-auto max-w-160 space-y-6 pb-14">
       <section aria-labelledby="result-title" className="rounded-hero border border-line bg-surface p-6 md:p-10">
@@ -18,7 +21,7 @@ export default function ConvertResults({ results, labels, jobLabels, locale, onS
           <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-highlight text-ink">
             <Check aria-hidden="true" className="size-8" strokeWidth={2.5} />
           </span>
-          <h2 id="result-title" className="mt-5 text-section font-bold tracking-section">
+          <h2 id="result-title" ref={headingRef} tabIndex={-1} className="mt-5 text-section font-bold tracking-section focus:outline-none">
             {plural(labels.readyTitle, results.length, locale)}
           </h2>
         </div>
@@ -50,10 +53,10 @@ export default function ConvertResults({ results, labels, jobLabels, locale, onS
         </ul>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <button type="button" onClick={onBack} className={secondaryButton}>
+          <button type="button" onClick={() => { onBack(); focusSoon(PRIMARY_ACTION); }} className={secondaryButton}>
             {jobLabels.editSettings}
           </button>
-          <button type="button" onClick={onStartOver} className={secondaryButton}>
+          <button type="button" onClick={() => { onStartOver(); focusSoon(FILE_INPUT); }} className={secondaryButton}>
             <RotateCcw aria-hidden="true" className="size-4" strokeWidth={2} />
             {jobLabels.startOver}
           </button>
