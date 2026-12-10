@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Dossier
 
-## Getting Started
+**Get your files ready for any online form, without uploading them.**
+Turn photos into one PDF, merge PDFs, shrink a file to the size a website asks for (like 1 MB), and convert images between PNG, JPG and WebP. Everything runs in your browser.
 
-First, run the development server:
+**Live:** https://dossier-local.vercel.app · English and French
+
+![Dossier home page](docs/screenshot.webp)
+
+## Why I built it
+
+Online forms for jobs, visas and universities often ask for "one PDF under 1 MB". The usual tools upload your passport or diploma to someone else's server. Dossier does the same work on your own device instead. It's also my first Next.js project, and I wanted it to show the parts my portfolio didn't cover yet: the App Router, Web Workers for heavy file work, and accessibility.
+
+## Features
+
+| Tool | What it does |
+| --- | --- |
+| Images to PDF | Put photos and scans into one PDF, in the order you choose (drag, or the move buttons). Page size A4, Letter or fit to image, three margin sizes, and an optional target size. |
+| Merge PDFs | Join several PDFs into one and reorder them. A password-protected file is flagged, not silently skipped. |
+| Shrink to a size | Compress an image or a PDF to stay under a limit you pick (500 KB, 1 MB, 2 MB or your own). If the limit can't be reached, it says so and suggests the smallest size it can reach. |
+| Convert images | PNG, JPG and WebP, with a quality slider for the lossy formats. |
+
+## How it works
+
+- **No upload.** Files are read with the File API, processed in a **Web Worker** and handed back as a local `blob:` download. I checked in the browser's Network tab on the live site: running all four tools sends only GET requests for the site's own pages and scripts, and none carries a body.
+- **Hitting a target size.** `findBestSettings()` (in `src/lib/target-search.js`) binary-searches the JPEG quality, then steps down through pixel sizes until the output fits. The real output size is checked again before the file is offered, so it never promises a size it didn't reach.
+- **PDF work.** `pdf-lib` builds and merges PDFs. `pdf.js` renders pages for previews and for shrinking. It runs inside our own module worker, with a custom `OffscreenCanvas` factory, because workers have no DOM.
+- **Cancel really stops.** Cancel calls `worker.terminate()`, and results come back as transferable `ArrayBuffer`s to avoid copying large files.
+- **Bilingual routing.** A `[lang]` root segment with `generateStaticParams` prerenders `/en` and `/fr`. `proxy.js` picks the language from a cookie, then from `Accept-Language`. The EN and FR dictionaries are checked for missing keys before every build.
+
+## Accessibility and performance
+
+- The axe-core scan shows no violations on any page, in either language, at desktop and mobile widths.
+- Every tool can be used with the keyboard alone. The site has a skip link, focus moves to the result when a job finishes, and focus stays on the card you're moving. Reordering never depends on drag and drop.
+- Progress is announced to screen readers with `aria-live`.
+- Lighthouse on the live site scored 97 to 100 for performance and 100 for accessibility, best practices and SEO (mobile and desktop, Home, Shrink and Images to PDF).
+
+## Stack
+
+- Next.js 16.5 (App Router, Turbopack, Cache Components), React 19.3, plain JavaScript
+- Tailwind CSS 4.3, with all colors defined once as `@theme` tokens
+- pdf-lib 1.17.1 (MIT), pdfjs-dist 6.5 (Apache-2.0), lucide-react (ISC)
+- Vitest for the pure logic (target-size search, page layout, size formatting)
+- Hosted on Vercel, with no analytics and no third-party scripts
+
+## Run it locally
+
+Requires Node 22.12 or newer (Next.js needs 20.9+, Vitest needs 22.12+).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm test           # unit tests
+npm run lint
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`predev` and `prebuild` copy the pdf.js fonts and wasm files into `public/pdfjs` (gitignored), and `prebuild` also checks the dictionaries.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/[lang]/        pages: home, tools/*, privacy, not-found
+  components/        nav, home, workspace (shared tool UI), tools
+  i18n/              config, dictionaries (en.json, fr.json)
+  lib/               pure logic + tests (target search, page layout, sizes)
+  workers/           one Web Worker per tool, plus pdf.js helpers
+  proxy.js           language redirect
+scripts/             dictionary check, pdf.js asset copy
+```
 
-## Learn More
+## Limits
 
-To learn more about Next.js, take a look at the following resources:
+- Very large PDFs are limited by the device's memory, because everything stays in the browser.
+- Shrinking a PDF turns its pages into images, so the text can no longer be selected.
+- Dossier doesn't guarantee that a specific website will accept a file. Check that site's own rules.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Author
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Yassine Echadani · [Portfolio](https://yassine-echadani.vercel.app/)
