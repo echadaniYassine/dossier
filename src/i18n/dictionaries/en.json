@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "title": "Dossier: get your files ready for any online form",
+    "description": "Turn photos into one PDF, merge pages, and shrink files to the size a website asks for. Everything happens in your browser."
+  },
+  "nav": {
+    "tools": "Tools",
+    "howItWorks": "How it works",
+    "privacy": "Privacy",
+    "languageLabel": "Language"
+  },
+  "home": {
+    "pill": "Private by design: your files never leave your device",
+    "title": "Get your files ready for any online form.",
+    "subtitle": "Turn photos into one PDF, merge pages, and shrink files to the size a website asks for. Everything happens in your browser.",
+    "ctaPrimary": "Start with images to PDF",
+    "ctaSecondary": "See how it works",
+    "heroCard": {
+      "summary": "{count} files · {size}",
+      "status": "Under 1 MB, ready to upload"
+    },
+    "toolsTitle": "Choose a tool",
+    "tools": {
+      "imagesToPdf": { "title": "Images to PDF", "body": "Put photos and scans into one PDF, in the order you want." },
+      "merge": { "title": "Merge PDFs", "body": "Join several PDFs into a single document." },
+      "shrink": { "title": "Shrink to a size", "body": "Compress a file to fit under the limit a website asks for, like 1 MB." },
+      "convert": { "title": "Convert images", "body": "Switch between PNG, JPG and WebP." }
+    },
+    "howTitle": "How it works",
+    "steps": {
+      "add": "Add your files",
+      "size": "Pick the size you need",
+      "download": "Download. Nothing is uploaded."
+    }
+  },
+  "footer": {
+    "note": "© 2026 Dossier · Files are processed on your device."
+  }
+}

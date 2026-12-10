@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "title": "Dossier : préparez vos fichiers pour n’importe quel formulaire en ligne",
+    "description": "Transformez des photos en un seul PDF, fusionnez des pages et réduisez la taille des fichiers selon la limite demandée par un site. Tout se passe dans votre navigateur."
+  },
+  "nav": {
+    "tools": "Outils",
+    "howItWorks": "Comment ça marche",
+    "privacy": "Confidentialité",
+    "languageLabel": "Langue"
+  },
+  "home": {
+    "pill": "Confidentiel par conception : vos fichiers ne quittent jamais votre appareil",
+    "title": "Préparez vos fichiers pour n’importe quel formulaire en ligne.",
+    "subtitle": "Transformez des photos en un seul PDF, fusionnez des pages et réduisez la taille des fichiers selon la limite demandée par un site. Tout se passe dans votre navigateur.",
+    "ctaPrimary": "Commencer : images en PDF",
+    "ctaSecondary": "Voir comment ça marche",
+    "heroCard": {
+      "summary": "{count} fichiers · {size}",
+      "status": "Moins de 1 Mo, prêt à envoyer"
+    },
+    "toolsTitle": "Choisissez un outil",
+    "tools": {
+      "imagesToPdf": { "title": "Images en PDF", "body": "Regroupez photos et scans dans un seul PDF, dans l’ordre voulu." },
+      "merge": { "title": "Fusionner des PDF", "body": "Assemblez plusieurs PDF en un seul document." },
+      "shrink": { "title": "Réduire à une taille", "body": "Compressez un fichier pour qu’il passe sous la limite demandée, par exemple 1 Mo." },
+      "convert": { "title": "Convertir des images", "body": "Passez de PNG, JPG ou WebP à un autre format." }
+    },
+    "howTitle": "Comment ça marche",
+    "steps": {
+      "add": "Ajoutez vos fichiers",
+      "size": "Choisissez la taille voulue",
+      "download": "Téléchargez. Rien n’est envoyé."
+    }
+  },
+  "footer": {
+    "note": "© 2026 Dossier · Les fichiers sont traités sur votre appareil."
+  }
+}
