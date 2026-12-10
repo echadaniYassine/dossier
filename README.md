@@ -76,6 +76,10 @@ scripts/             dictionary check, pdf.js asset copy
 - Shrinking a PDF turns its pages into images, so the text can no longer be selected.
 - Dossier doesn't guarantee that a specific website will accept a file. Check that site's own rules.
 
+## License
+
+MIT, see [LICENSE](LICENSE). The libraries keep their own licenses: pdf-lib (MIT), pdf.js (Apache-2.0), lucide-react (ISC).
+
 ## Author
 
 Yassine Echadani · [Portfolio](https://yassine-echadani.vercel.app/)
