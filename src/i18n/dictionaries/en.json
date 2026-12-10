@@ -21,16 +21,28 @@
     "ctaSecondary": "See how it works",
     "heroCard": {
       "summary": "{count} files · {size}",
-      "status": "Under 1 MB, ready to upload",
-      "label": "Example: three photos become one PDF under 1 MB",
+      "status": "Under 1\u00a0MB, ready to upload",
+      "label": "Example: three photos become one PDF under 1\u00a0MB",
       "result": "Result"
     },
     "toolsTitle": "Choose a tool",
     "tools": {
-      "imagesToPdf": { "title": "Images to PDF", "body": "Put photos and scans into one PDF, in the order you want." },
-      "merge": { "title": "Merge PDFs", "body": "Join several PDFs into a single document." },
-      "shrink": { "title": "Shrink to a size", "body": "Compress a file to fit under the limit a website asks for, like 1 MB." },
-      "convert": { "title": "Convert images", "body": "Switch between PNG, JPG and WebP." }
+      "imagesToPdf": {
+        "title": "Images to PDF",
+        "body": "Put photos and scans into one PDF, in the order you want."
+      },
+      "merge": {
+        "title": "Merge PDFs",
+        "body": "Join several PDFs into a single document."
+      },
+      "shrink": {
+        "title": "Shrink to a size",
+        "body": "Compress a file to fit under the limit a website asks for, like 1\u00a0MB."
+      },
+      "convert": {
+        "title": "Convert images",
+        "body": "Switch between PNG, JPG and WebP."
+      }
     },
     "howTitle": "How it works",
     "steps": {
@@ -42,5 +54,53 @@
   },
   "footer": {
     "note": "© 2026 Dossier · Files are processed on your device."
+  },
+  "workspace": {
+    "backToTools": "All tools",
+    "dropTitle": "Drop images here or choose files",
+    "dropHint": "PNG, JPG, WebP · nothing is uploaded",
+    "addMore": "Add more",
+    "filesHeading": "Your files",
+    "fileCount": {
+      "one": "{count} file · {size}",
+      "other": "{count} files · {size}"
+    },
+    "page": "Page {n}",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "remove": "Remove {name}",
+    "settings": "Settings",
+    "selected": "Selected files",
+    "limit": "Limit: {size}",
+    "underLimit": "Already under your limit",
+    "overLimit": "Will be compressed to fit",
+    "processedOnDevice": "Processed on your device",
+    "added": {
+      "one": "{count} file added",
+      "other": "{count} files added"
+    },
+    "moved": "{name} moved to position {n}",
+    "removed": "{name} removed",
+    "rejected": "{name} was skipped: this file type isn’t supported here."
+  },
+  "imagesToPdf": {
+    "title": "Images to PDF",
+    "description": "Put photos and scans into one PDF, in the order you want. Files stay on your device.",
+    "pageSize": "Page size",
+    "a4": "A4",
+    "letter": "Letter",
+    "fit": "Fit to image",
+    "orientation": "Orientation",
+    "auto": "Auto",
+    "portrait": "Portrait",
+    "landscape": "Landscape",
+    "margin": "Margin",
+    "none": "None",
+    "small": "Small",
+    "medium": "Medium",
+    "targetSize": "Target size",
+    "targetHint": "Keep the PDF under a size limit",
+    "targetField": "Maximum size in KB",
+    "create": "Create PDF"
   }
 }

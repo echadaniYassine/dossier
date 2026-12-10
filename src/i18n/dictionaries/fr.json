@@ -21,16 +21,28 @@
     "ctaSecondary": "Voir comment ça marche",
     "heroCard": {
       "summary": "{count} fichiers · {size}",
-      "status": "Moins de 1 Mo, prêt à envoyer",
-      "label": "Exemple : trois photos deviennent un PDF de moins de 1 Mo",
+      "status": "Moins de 1\u00a0Mo, prêt à envoyer",
+      "label": "Exemple : trois photos deviennent un PDF de moins de 1\u00a0Mo",
       "result": "Résultat"
     },
     "toolsTitle": "Choisissez un outil",
     "tools": {
-      "imagesToPdf": { "title": "Images en PDF", "body": "Regroupez photos et scans dans un seul PDF, dans l’ordre voulu." },
-      "merge": { "title": "Fusionner des PDF", "body": "Assemblez plusieurs PDF en un seul document." },
-      "shrink": { "title": "Réduire à une taille", "body": "Compressez un fichier pour qu’il passe sous la limite demandée, par exemple 1 Mo." },
-      "convert": { "title": "Convertir des images", "body": "Passez de PNG, JPG ou WebP à un autre format." }
+      "imagesToPdf": {
+        "title": "Images en PDF",
+        "body": "Regroupez photos et scans dans un seul PDF, dans l’ordre voulu."
+      },
+      "merge": {
+        "title": "Fusionner des PDF",
+        "body": "Assemblez plusieurs PDF en un seul document."
+      },
+      "shrink": {
+        "title": "Réduire à une taille",
+        "body": "Compressez un fichier pour qu’il passe sous la limite demandée, par exemple 1\u00a0Mo."
+      },
+      "convert": {
+        "title": "Convertir des images",
+        "body": "Passez de PNG, JPG ou WebP à un autre format."
+      }
     },
     "howTitle": "Comment ça marche",
     "steps": {
@@ -42,5 +54,53 @@
   },
   "footer": {
     "note": "© 2026 Dossier · Les fichiers sont traités sur votre appareil."
+  },
+  "workspace": {
+    "backToTools": "Tous les outils",
+    "dropTitle": "Déposez vos images ici ou choisissez des fichiers",
+    "dropHint": "PNG, JPG, WebP · rien n’est envoyé",
+    "addMore": "Ajouter d’autres fichiers",
+    "filesHeading": "Vos fichiers",
+    "fileCount": {
+      "one": "{count} fichier · {size}",
+      "other": "{count} fichiers · {size}"
+    },
+    "page": "Page {n}",
+    "moveUp": "Monter {name}",
+    "moveDown": "Descendre {name}",
+    "remove": "Retirer {name}",
+    "settings": "Réglages",
+    "selected": "Fichiers sélectionnés",
+    "limit": "Limite : {size}",
+    "underLimit": "Déjà sous votre limite",
+    "overLimit": "Sera compressé pour respecter la limite",
+    "processedOnDevice": "Traité sur votre appareil",
+    "added": {
+      "one": "{count} fichier ajouté",
+      "other": "{count} fichiers ajoutés"
+    },
+    "moved": "{name} déplacé en position {n}",
+    "removed": "{name} retiré",
+    "rejected": "{name} a été ignoré : ce type de fichier n’est pas pris en charge ici."
+  },
+  "imagesToPdf": {
+    "title": "Images en PDF",
+    "description": "Regroupez photos et scans dans un seul PDF, dans l’ordre voulu. Les fichiers restent sur votre appareil.",
+    "pageSize": "Format de page",
+    "a4": "A4",
+    "letter": "Lettre US",
+    "fit": "Taille de l’image",
+    "orientation": "Orientation",
+    "auto": "Auto",
+    "portrait": "Portrait",
+    "landscape": "Paysage",
+    "margin": "Marges",
+    "none": "Aucune",
+    "small": "Petites",
+    "medium": "Moyennes",
+    "targetSize": "Taille cible",
+    "targetHint": "Garder le PDF sous une taille limite",
+    "targetField": "Taille maximale en Ko",
+    "create": "Créer le PDF"
   }
 }
