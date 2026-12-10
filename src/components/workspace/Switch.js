@@ -16,7 +16,7 @@ export default function Switch({ id, checked, onChange, labelledBy, describedBy,
     >
       <span
         aria-hidden="true"
-        className={`size-6 rounded-full bg-surface shadow-sm transition-transform ${checked ? "translate-x-5" : "translate-x-0"}`}
+        className={`size-6 rounded-full bg-surface shadow-sm transition-transform ${checked ? "translate-x-5 rtl:-translate-x-5" : "translate-x-0"}`}
       />
     </button>
   );

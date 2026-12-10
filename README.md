@@ -3,7 +3,7 @@
 **Get your files ready for any online form, without uploading them.**
 Turn photos into one PDF, merge PDFs, shrink a file to the size a website asks for (like 1 MB), and convert images between PNG, JPG and WebP. Everything runs in your browser.
 
-**Live:** https://dossier-local.vercel.app · English and French
+**Live:** https://dossier-local.vercel.app · English, French and Arabic
 
 ![Dossier home page](docs/screenshot.webp)
 
@@ -27,7 +27,7 @@ Online forms for jobs, visas and universities often ask for "one PDF under 1 MB"
 - **Hitting a target size.** `findBestSettings()` (in `src/lib/target-search.js`) binary-searches the JPEG quality, then steps down through pixel sizes until the output fits. The real output size is checked again before the file is offered, so it never promises a size it didn't reach.
 - **PDF work.** `pdf-lib` builds and merges PDFs. `pdf.js` renders pages for previews and for shrinking. It runs inside our own module worker, with a custom `OffscreenCanvas` factory, because workers have no DOM.
 - **Cancel really stops.** Cancel calls `worker.terminate()`, and results come back as transferable `ArrayBuffer`s to avoid copying large files.
-- **Bilingual routing.** A `[lang]` root segment with `generateStaticParams` prerenders `/en` and `/fr`. `proxy.js` picks the language from a cookie, then from `Accept-Language`. The EN and FR dictionaries are checked for missing keys before every build.
+- **Multilingual routing.** A `[lang]` root segment with `generateStaticParams` prerenders `/en`, `/fr` and `/ar` (right to left, with `<html dir="rtl">` and Tailwind logical classes). `proxy.js` picks the language from a cookie, then from `Accept-Language`. All three dictionaries are checked for missing keys and Arabic plural forms before every build.
 
 ## Accessibility and performance
 
@@ -64,7 +64,7 @@ npm run build && npm start
 src/
   app/[lang]/        pages: home, tools/*, privacy, not-found
   components/        nav, home, workspace (shared tool UI), tools
-  i18n/              config, dictionaries (en.json, fr.json)
+  i18n/              config, dictionaries (en.json, fr.json, ar.json)
   lib/               pure logic + tests (target search, page layout, sizes)
   workers/           one Web Worker per tool, plus pdf.js helpers
   proxy.js           language redirect

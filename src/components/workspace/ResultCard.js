@@ -8,6 +8,7 @@ import { ArrowRight, Check, Download, FileText, RotateCcw } from "lucide-react";
 import { formatSize } from "@/lib/format-size";
 import { plural } from "@/lib/plural";
 import { t } from "@/lib/t";
+import { numberLocale } from "@/i18n/config";
 import { useFocusOnMount } from "./useFocusOnMount";
 import { FILE_INPUT, PRIMARY_ACTION, focusSoon } from "@/lib/focus-soon";
 
@@ -29,7 +30,7 @@ export default function ResultCard({ result, labels, locale, fileName, title, be
         </span>
         <h2 id="result-title" ref={headingRef} tabIndex={-1} className="mt-5 text-section font-bold tracking-section focus:outline-none">{title ?? labels.readyTitle}</h2>
 
-        <div className="mt-6 flex items-center gap-3 rounded-2xl border border-line p-3 text-left">
+        <div className="mt-6 flex items-center gap-3 rounded-2xl border border-line p-3 text-start">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand text-brand-ink">
             <FileText aria-hidden="true" className="size-6" strokeWidth={2} />
           </span>
@@ -44,7 +45,7 @@ export default function ResultCard({ result, labels, locale, fileName, title, be
             {t(labels.beforeAfter, {
               before: formatSize(beforeBytes, locale),
               after: formatSize(result.bytes, locale),
-              percent: new Intl.NumberFormat(locale, { style: "percent" }).format(1 - result.bytes / beforeBytes),
+              percent: new Intl.NumberFormat(numberLocale(locale), { style: "percent" }).format(1 - result.bytes / beforeBytes),
             })}
           </p>
         )}
@@ -89,7 +90,7 @@ export default function ResultCard({ result, labels, locale, fileName, title, be
           <span className="block font-medium">{next.title}</span>
           <span className="block text-sm text-brand">{next.link}</span>
         </span>
-        <ArrowRight aria-hidden="true" className="size-5 text-brand" strokeWidth={2} />
+        <ArrowRight aria-hidden="true" className="size-5 text-brand rtl:-scale-x-100" strokeWidth={2} />
       </Link>
     </div>
   );

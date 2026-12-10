@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Download, RotateCcw } from "lucide-react";
 import { formatSize } from "@/lib/format-size";
 import { t } from "@/lib/t";
+import { localeDir } from "@/i18n/config";
 import { useFocusOnMount } from "./useFocusOnMount";
 import { FILE_INPUT, PRIMARY_ACTION, focusSoon } from "@/lib/focus-soon";
 
@@ -60,7 +61,7 @@ export default function FilesResult({ results, title, fileIcon: FileIcon, labels
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{file.name}</span>
                 <span className="block text-sm text-muted tabular-nums">
-                  {file.beforeBytes ? `${formatSize(file.beforeBytes, locale)} → ` : ""}
+                  {file.beforeBytes ? `${formatSize(file.beforeBytes, locale)} ${localeDir(locale) === "rtl" ? "←" : "→"} ` : ""}
                   {formatSize(file.bytes, locale)}
                 </span>
               </span>
@@ -105,7 +106,7 @@ export default function FilesResult({ results, title, fileIcon: FileIcon, labels
           <span className="block font-medium">{next.title}</span>
           <span className="block text-sm text-brand">{next.link}</span>
         </span>
-        <ArrowRight aria-hidden="true" className="size-5 text-brand" strokeWidth={2} />
+        <ArrowRight aria-hidden="true" className="size-5 text-brand rtl:-scale-x-100" strokeWidth={2} />
       </Link>
     </div>
   );

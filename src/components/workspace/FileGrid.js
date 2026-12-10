@@ -95,12 +95,12 @@ export default function FileGrid({ items, locale, labels, onMove, onRemove, disa
                   <ImageOff aria-hidden="true" className="size-6" strokeWidth={2} />
                 </span>
               )}
-              <span className="absolute top-1.5 left-1.5 flex size-7 items-center justify-center rounded-full bg-highlight font-heading text-sm font-bold text-ink sm:top-3 sm:left-3 sm:size-8">
+              <span className="absolute top-1.5 inset-s-1.5 flex size-7 items-center justify-center rounded-full bg-highlight font-heading text-sm font-bold text-ink sm:top-3 sm:inset-s-3 sm:size-8">
                 <span className="sr-only">{t(labels.page, { n: "" })}</span>
                 {index + 1}
               </span>
             </div>
-            <div className="flex min-w-0 flex-1 items-center gap-1 p-2 pl-3 sm:pl-4">
+            <div className="flex min-w-0 flex-1 items-center gap-1 p-2 ps-3 sm:ps-4">
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium" title={name}>{name}</p>
                 <p className="text-sm text-muted tabular-nums">
@@ -111,11 +111,11 @@ export default function FileGrid({ items, locale, labels, onMove, onRemove, disa
                 <>
                   <IconButton label={t(labels.moveUp, { name })} focusKey={`${item.id}-up`} onClick={() => moveWithFocus(item, index - 1, "up")} disabled={disabled || index === 0}>
                     <ChevronUp aria-hidden="true" className="size-5 sm:hidden" strokeWidth={2} />
-                    <ChevronLeft aria-hidden="true" className="hidden size-5 sm:block" strokeWidth={2} />
+                    <ChevronLeft aria-hidden="true" className="hidden size-5 sm:block rtl:-scale-x-100" strokeWidth={2} />
                   </IconButton>
                   <IconButton label={t(labels.moveDown, { name })} focusKey={`${item.id}-down`} onClick={() => moveWithFocus(item, index + 1, "down")} disabled={disabled || index === items.length - 1}>
                     <ChevronDown aria-hidden="true" className="size-5 sm:hidden" strokeWidth={2} />
-                    <ChevronRight aria-hidden="true" className="hidden size-5 sm:block" strokeWidth={2} />
+                    <ChevronRight aria-hidden="true" className="hidden size-5 sm:block rtl:-scale-x-100" strokeWidth={2} />
                   </IconButton>
                 </>
               )}

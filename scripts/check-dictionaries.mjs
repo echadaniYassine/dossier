@@ -1,26 +1,49 @@
-// Fails (exit code 1) if en.json and fr.json don't have exactly the same keys,
-// or if any value is empty. Runs automatically before every `npm run build`.
+// Fails (exit code 1) if a dictionary is missing a key that en.json has (or has
+// an extra one), or if any value is empty. Runs before every `npm run build`.
+//
+// Plural objects such as { "one": "...", "other": "..." } count as ONE key,
+// because each language needs its own forms: English uses one/other, Arabic
+// uses zero/one/two/few/many/other. Each plural object must have "other"
+// (the fallback in lib/plural.js) and only real plural category names.
 import { readFileSync } from "node:fs";
+
+const LOCALES = ["en", "fr", "ar"];
+const CATEGORIES = new Set(["zero", "one", "two", "few", "many", "other"]);
 
 const dir = new URL("../src/i18n/dictionaries/", import.meta.url);
 const load = (name) => JSON.parse(readFileSync(new URL(`${name}.json`, dir), "utf8"));
 
+const isPlural = (value) =>
+  value && typeof value === "object" && Object.keys(value).some((key) => CATEGORIES.has(key));
+
 function flatten(obj, prefix = "") {
   return Object.entries(obj).flatMap(([key, value]) => {
     const path = prefix ? `${prefix}.${key}` : key;
-    return value && typeof value === "object" ? flatten(value, path) : [[path, value]];
+    if (value && typeof value === "object" && !isPlural(value)) return flatten(value, path);
+    return [[path, value]];
   });
 }
 
-const en = new Map(flatten(load("en")));
-const fr = new Map(flatten(load("fr")));
+const dicts = Object.fromEntries(LOCALES.map((locale) => [locale, new Map(flatten(load(locale)))]));
 const problems = [];
+const filled = (value) => typeof value === "string" && value.trim() !== "";
 
-for (const key of en.keys()) if (!fr.has(key)) problems.push(`missing in fr.json: ${key}`);
-for (const key of fr.keys()) if (!en.has(key)) problems.push(`missing in en.json: ${key}`);
-for (const [name, dict] of [["en", en], ["fr", fr]]) {
-  for (const [key, value] of dict) {
-    if (typeof value !== "string" || value.trim() === "") problems.push(`empty in ${name}.json: ${key}`);
+for (const locale of LOCALES.slice(1)) {
+  for (const key of dicts.en.keys()) if (!dicts[locale].has(key)) problems.push(`missing in ${locale}.json: ${key}`);
+  for (const key of dicts[locale].keys()) if (!dicts.en.has(key)) problems.push(`not in en.json: ${locale}.json ${key}`);
+}
+
+for (const locale of LOCALES) {
+  for (const [key, value] of dicts[locale]) {
+    if (isPlural(value)) {
+      if (!filled(value.other)) problems.push(`plural without "other" in ${locale}.json: ${key}`);
+      for (const [category, form] of Object.entries(value)) {
+        if (!CATEGORIES.has(category)) problems.push(`unknown plural form in ${locale}.json: ${key}.${category}`);
+        else if (!filled(form)) problems.push(`empty in ${locale}.json: ${key}.${category}`);
+      }
+    } else if (!filled(value)) {
+      problems.push(`empty in ${locale}.json: ${key}`);
+    }
   }
 }
 
@@ -28,4 +51,4 @@ if (problems.length) {
   console.error(`Dictionary check failed:\n  ${problems.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`Dictionaries OK: ${en.size} keys in en and fr.`);
+console.log(`Dictionaries OK: ${dicts.en.size} keys in ${LOCALES.join(", ")}.`);

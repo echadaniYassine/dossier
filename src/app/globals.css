@@ -40,12 +40,16 @@
 
 /*
   Fonts. next/font puts each font in a CSS variable on <html>
-  (--font-bricolage, --font-dm-sans). `inline` makes Tailwind use those
+  (--font-bricolage, --font-dm-sans, and --font-arabic on Arabic pages only).
+  Latin fonts come first; they have no Arabic letters, so the browser
+  takes those from the Arabic font. The fallback inside var() keeps the
+  stack valid on pages where --font-arabic isn't set.
+  `inline` makes Tailwind use those
   variables directly, so `font-heading` and `font-sans` work in markup.
 */
 @theme inline {
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), var(--font-arabic, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), var(--font-arabic, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -58,4 +62,12 @@
   h3 {
     @apply font-heading;
   }
+}
+
+/*
+  Arabic letters join to each other: letter-spacing would pull them apart.
+  Unlayered CSS wins over Tailwind utilities, so this beats tracking-hero.
+*/
+:lang(ar) * {
+  letter-spacing: normal;
 }

@@ -98,14 +98,14 @@ export default function PageGrid({ pages, labels, onRotate, onMove, onRemove, di
               ) : (
                 <span className="block size-full animate-pulse rounded-xl bg-line" aria-hidden="true" />
               )}
-              <span className="absolute top-1.5 left-1.5 flex h-7 min-w-7 items-center justify-center rounded-full bg-highlight px-2 font-heading text-sm font-bold text-ink">
+              <span className="absolute top-1.5 inset-s-1.5 flex h-7 min-w-7 items-center justify-center rounded-full bg-highlight px-2 font-heading text-sm font-bold text-ink">
                 {index + 1}
               </span>
             </div>
             <div className="min-w-0 flex-1 p-2">
               <p className="px-1 text-sm font-medium">
                 {t(labels.page, { n: number })}
-                {page.rotation !== 0 && <span className="text-muted"> · {page.rotation}°</span>}
+                {page.rotation !== 0 && <span className="text-muted"> · <bdi dir="ltr">{page.rotation}°</bdi></span>}
               </p>
               <div className="mt-1 flex justify-between sm:justify-center">
                 <IconButton
@@ -139,7 +139,7 @@ export default function PageGrid({ pages, labels, onRotate, onMove, onRemove, di
                     onMove(page, index - 1);
                   }}
                 >
-                  <ChevronLeft aria-hidden="true" className="size-5" strokeWidth={2} />
+                  <ChevronLeft aria-hidden="true" className="size-5 rtl:-scale-x-100" strokeWidth={2} />
                 </IconButton>
                 <IconButton
                   label={t(labels.moveLater, { n: number })}
@@ -150,7 +150,7 @@ export default function PageGrid({ pages, labels, onRotate, onMove, onRemove, di
                     onMove(page, index + 1);
                   }}
                 >
-                  <ChevronRight aria-hidden="true" className="size-5" strokeWidth={2} />
+                  <ChevronRight aria-hidden="true" className="size-5 rtl:-scale-x-100" strokeWidth={2} />
                 </IconButton>
                 <IconButton
                   label={t(labels.removePage, { n: number })}

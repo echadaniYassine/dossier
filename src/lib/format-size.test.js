@@ -13,4 +13,9 @@ describe("formatSize", () => {
     expect(formatSize(11_700_000, "fr")).toBe(`11,7${nbsp}Mo`);
     expect(formatSize(812_000, "fr")).toBe(`812${nbsp}Ko`);
   });
+
+  it("uses Arabic units with Western digits in Arabic", () => {
+    expect(formatSize(11_700_000, "ar")).toBe(`11.7${nbsp}م.ب`);
+    expect(formatSize(812_000, "ar")).toBe(`812${nbsp}ك.ب`);
+  });
 });

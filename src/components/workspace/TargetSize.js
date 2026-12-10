@@ -2,7 +2,7 @@
 // "Target size" switch + number field (in KB) + presets (500 KB, 1 MB, 2 MB).
 import { useId } from "react";
 import Switch from "./Switch";
-import { formatSize } from "@/lib/format-size";
+import { formatSize, sizeUnit } from "@/lib/format-size";
 
 const PRESETS_KB = [500, 1000, 2000];
 
@@ -38,7 +38,7 @@ export default function TargetSize({ enabled, onToggle, valueKb, onChange, label
               onChange={(event) => onChange(Number(event.target.value))}
               className="min-h-11 w-full min-w-0 rounded-2xl bg-transparent px-4 tabular-nums outline-none disabled:cursor-not-allowed"
             />
-            <span className="pr-4 text-sm text-muted" aria-hidden="true">{locale === "fr" ? "Ko" : "KB"}</span>
+            <span className="pe-4 text-sm text-muted" aria-hidden="true">{sizeUnit("KB", locale)}</span>
           </div>
           <div className="flex gap-2">
             {PRESETS_KB.map((kb) => (
