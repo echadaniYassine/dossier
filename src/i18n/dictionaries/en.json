@@ -63,7 +63,9 @@
   },
   "footer": {
     "note": "© 2026 Dossier · Files are processed on your device.",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "offlineReady": "Ready to work offline",
+    "offline": "You’re offline. Every tool still works."
   },
   "workspace": {
     "backToTools": "All tools",
@@ -218,7 +220,7 @@
     "description": "What happens to your files on Dossier: they are processed in your browser and never uploaded.",
     "intro": "Dossier is built so that your documents stay with you. Here is exactly what happens, in plain language.",
     "s1Title": "Your files never leave your device",
-    "s1Body": "Every tool runs inside your browser, on your own computer or phone. When you add a file, your browser reads it, processes it and creates the result itself. Your files are never sent to a server: Dossier has no upload feature at all.",
+    "s1Body": "Every tool runs inside your browser, on your own computer or phone. When you add a file, your browser reads it, processes it and creates the result itself. Your files are never sent to a server: Dossier has no upload feature at all. After your first visit, your browser also keeps a copy of the app itself (never your files), so the tools keep working offline.",
     "s2Title": "What the website receives",
     "s2Body": "Like any website, our host (Vercel) receives standard technical information when your browser loads the pages, such as your IP address and browser type. This is needed to deliver the pages and never includes your files or their names.",
     "s3Title": "No tracking",

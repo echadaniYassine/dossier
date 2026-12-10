@@ -1,3 +1,5 @@
+import { withSerwist } from "@serwist/turbopack";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   /* config options here */
@@ -13,4 +15,6 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+// withSerwist keeps esbuild out of the server bundle (it is only used to
+// build the service worker).
+export default withSerwist(nextConfig);

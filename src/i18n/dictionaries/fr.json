@@ -63,7 +63,9 @@
   },
   "footer": {
     "note": "© 2026 Dossier · Les fichiers sont traités sur votre appareil.",
-    "privacy": "Confidentialité"
+    "privacy": "Confidentialité",
+    "offlineReady": "Prêt à fonctionner hors ligne",
+    "offline": "Vous êtes hors ligne. Tous les outils fonctionnent quand même."
   },
   "workspace": {
     "backToTools": "Tous les outils",
@@ -218,7 +220,7 @@
     "description": "Ce que deviennent vos fichiers sur Dossier : ils sont traités dans votre navigateur et ne sont jamais envoyés.",
     "intro": "Dossier est conçu pour que vos documents restent chez vous. Voici exactement ce qui se passe, en termes simples.",
     "s1Title": "Vos fichiers ne quittent jamais votre appareil",
-    "s1Body": "ous les outils fonctionnent dans votre navigateur, sur votre ordinateur ou votre téléphone. Quand vous ajoutez un fichier, votre navigateur le lit, le traite et crée lui-même le résultat. Vos fichiers ne sont jamais envoyés à un serveur : Dossier n’a aucune fonction d’envoi.",
+    "s1Body": "ous les outils fonctionnent dans votre navigateur, sur votre ordinateur ou votre téléphone. Quand vous ajoutez un fichier, votre navigateur le lit, le traite et crée lui-même le résultat. Vos fichiers ne sont jamais envoyés à un serveur : Dossier n’a aucune fonction d’envoi. Après votre première visite, votre navigateur garde aussi une copie de l’application elle-même (jamais de vos fichiers), pour que les outils fonctionnent même hors ligne.",
     "s2Title": "Ce que le site reçoit",
     "s2Body": "Comme tout site web, notre hébergeur (Vercel) reçoit des informations techniques courantes quand votre navigateur charge les pages, comme votre adresse IP et le type de navigateur. C’est nécessaire pour afficher les pages, et cela ne contient jamais vos fichiers ni leurs noms.",
     "s3Title": "Aucun suivi",
