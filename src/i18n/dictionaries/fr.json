@@ -60,7 +60,7 @@
   "workspace": {
     "backToTools": "Tous les outils",
     "dropTitle": "Déposez vos images ici ou choisissez des fichiers",
-    "dropHint": "PNG, JPG, WebP · rien n’est envoyé",
+    "dropHint": "PNG, JPG, WebP, HEIC · rien n’est envoyé",
     "addMore": "Ajouter d’autres fichiers",
     "filesHeading": "Vos fichiers",
     "fileCount": {
@@ -145,7 +145,7 @@
     "title": "Réduire à une taille",
     "description": "Compressez une image ou un PDF pour qu’il passe sous la limite demandée par un site. Les fichiers restent sur votre appareil.",
     "dropTitle": "Déposez une image ou un PDF ici, ou choisissez un fichier",
-    "dropHint": "PNG, JPG, WebP ou PDF · rien n’est envoyé",
+    "dropHint": "PNG, JPG, WebP, HEIC ou PDF · rien n’est envoyé",
     "replace": "Choisir un autre fichier",
     "onlyOne": "La réduction se fait un fichier à la fois. Nous avons gardé {name}.",
     "pdfNoteTitle": "Comment les PDF sont réduits",
@@ -179,7 +179,7 @@
     "title": "Convertir des images",
     "description": "Passez vos images de PNG, JPG ou WebP à un autre format. Les fichiers restent sur votre appareil.",
     "dropTitle": "Déposez vos images ici ou choisissez des fichiers",
-    "dropHint": "PNG, JPG, WebP · rien n’est envoyé",
+    "dropHint": "PNG, JPG, WebP, HEIC · rien n’est envoyé",
     "format": "Convertir en",
     "quality": "Qualité",
     "qualityHint": "Une qualité plus basse donne des fichiers plus légers.",

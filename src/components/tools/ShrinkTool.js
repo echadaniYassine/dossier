@@ -13,10 +13,12 @@ import { useWorkerJob } from "@/components/workspace/useWorkerJob";
 import { suggestTarget } from "@/lib/pdf/suggest-target";
 import { formatSize } from "@/lib/format-size";
 import { t } from "@/lib/t";
+import { HEIC_ACCEPT, isHeic } from "@/lib/heic-file";
+import { heicThumbnail } from "@/components/workspace/heic-thumbnail";
 
 const ACCEPTED = ["image/png", "image/jpeg", "image/webp", "application/pdf"];
 const isPdf = (file) => file.type === "application/pdf" || /\.pdf$/i.test(file.name);
-const isAccepted = (file) => ACCEPTED.includes(file.type) || isPdf(file);
+const isAccepted = (file) => ACCEPTED.includes(file.type) || isPdf(file) || isHeic(file);
 
 // Turbopack bundles the worker file it finds in this exact expression.
 const createWorker = () =>
@@ -40,12 +42,26 @@ export default function ShrinkTool({ locale, ws, labels, targetLabels, job: jobL
   const pdf = file && isPdf(file);
 
   // Choosing a file also makes its preview URL (images only). The old URL is
-  // released, and the last one when the page closes.
-  function setFile(next) {
+  // released, and the last one when the page closes. A HEIC preview is made
+  // in a worker and arrives a moment later; if the user picked another file
+  // in the meantime, it's thrown away.
+  const currentFile = useRef(null);
+  function showPreview(url) {
     if (previewRef.current) URL.revokeObjectURL(previewRef.current);
-    previewRef.current = next && !isPdf(next) ? URL.createObjectURL(next) : null;
-    setPreview(previewRef.current);
+    previewRef.current = url;
+    setPreview(url);
+  }
+  function setFile(next) {
+    currentFile.current = next;
     setFileState(next);
+    if (!next || isPdf(next)) return showPreview(null);
+    if (!isHeic(next)) return showPreview(URL.createObjectURL(next));
+    showPreview(null);
+    heicThumbnail(next)
+      .then((blob) => {
+        if (currentFile.current === next) showPreview(URL.createObjectURL(blob));
+      })
+      .catch(() => {}); // the shrink itself reports a file it can't read
   }
 
   useEffect(
@@ -203,7 +219,7 @@ export default function ShrinkTool({ locale, ws, labels, targetLabels, job: jobL
 
               {!running && (
                 <DropZone
-                  accept={ACCEPTED.join(",")}
+                  accept={[...ACCEPTED, ...HEIC_ACCEPT].join(",")}
                   onFiles={handleFiles}
                   title={labels.dropTitle}
                   hint={labels.dropHint}
@@ -215,7 +231,7 @@ export default function ShrinkTool({ locale, ws, labels, targetLabels, job: jobL
             </>
           ) : (
             <DropZone
-              accept={ACCEPTED.join(",")}
+              accept={[...ACCEPTED, ...HEIC_ACCEPT].join(",")}
               onFiles={handleFiles}
               title={labels.dropTitle}
               hint={labels.dropHint}

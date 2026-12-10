@@ -13,8 +13,11 @@ import { useConvertJob } from "@/components/tools/useConvertJob";
 import { formatSize } from "@/lib/format-size";
 import { plural } from "@/lib/plural";
 import { t } from "@/lib/t";
+import { HEIC_ACCEPT, isHeic } from "@/lib/heic-file";
 
 const ACCEPTED = ["image/png", "image/jpeg", "image/webp"];
+// The file type alone isn't enough: Windows often gives .heic files no type.
+const isAccepted = (file) => ACCEPTED.includes(file.type) || isHeic(file);
 const FORMAT_NAMES = { png: "PNG", jpg: "JPG", webp: "WebP" };
 
 export default function ConvertTool({ locale, ws, labels, job: jobLabels }) {
@@ -33,8 +36,8 @@ export default function ConvertTool({ locale, ws, labels, job: jobLabels }) {
 
   function handleFiles(files) {
     if (!running) job.reset();
-    const accepted = files.filter((file) => ACCEPTED.includes(file.type));
-    const messages = files.filter((file) => !ACCEPTED.includes(file.type)).map((file) => t(ws.rejected, { name: file.name }));
+    const accepted = files.filter(isAccepted);
+    const messages = files.filter((file) => !isAccepted(file)).map((file) => t(ws.rejected, { name: file.name }));
     if (accepted.length) {
       add(accepted);
       messages.unshift(plural(ws.added, accepted.length, locale));
@@ -88,7 +91,7 @@ export default function ConvertTool({ locale, ws, labels, job: jobLabels }) {
           )}
           {!running && (
             <DropZone
-              accept={ACCEPTED.join(",")}
+              accept={[...ACCEPTED, ...HEIC_ACCEPT].join(",")}
               onFiles={handleFiles}
               title={labels.dropTitle}
               hint={labels.dropHint}

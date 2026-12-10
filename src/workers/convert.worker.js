@@ -1,6 +1,7 @@
 // Web Worker: convert images between PNG, JPG and WebP, one at a time.
 // Each finished file is sent back right away, so memory never holds more
 // than one decoded image.
+import { toBitmap } from "./lib/heic";
 const MIME = { png: "image/png", jpg: "image/jpeg", webp: "image/webp" };
 
 self.onmessage = async (event) => {
@@ -12,7 +13,7 @@ self.onmessage = async (event) => {
     post({ type: "progress", phase: "convert", current: i + 1, total: files.length });
     let bitmap;
     try {
-      bitmap = await createImageBitmap(files[i], { imageOrientation: "from-image" });
+      bitmap = await toBitmap(files[i]);
     } catch {
       post({ type: "error", code: "decode", fileName: files[i].name });
       return;

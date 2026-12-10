@@ -60,7 +60,7 @@
   "workspace": {
     "backToTools": "All tools",
     "dropTitle": "Drop images here or choose files",
-    "dropHint": "PNG, JPG, WebP · nothing is uploaded",
+    "dropHint": "PNG, JPG, WebP, HEIC · nothing is uploaded",
     "addMore": "Add more",
     "filesHeading": "Your files",
     "fileCount": {
@@ -145,7 +145,7 @@
     "title": "Shrink to a size",
     "description": "Compress an image or a PDF to fit under the limit a website asks for. Files stay on your device.",
     "dropTitle": "Drop an image or a PDF here, or choose a file",
-    "dropHint": "PNG, JPG, WebP or PDF · nothing is uploaded",
+    "dropHint": "PNG, JPG, WebP, HEIC or PDF · nothing is uploaded",
     "replace": "Choose a different file",
     "onlyOne": "Shrink works on one file at a time. We kept {name}.",
     "pdfNoteTitle": "How PDFs are shrunk",
@@ -179,7 +179,7 @@
     "title": "Convert images",
     "description": "Switch images between PNG, JPG and WebP. Files stay on your device.",
     "dropTitle": "Drop images here or choose files",
-    "dropHint": "PNG, JPG, WebP · nothing is uploaded",
+    "dropHint": "PNG, JPG, WebP, HEIC · nothing is uploaded",
     "format": "Convert to",
     "quality": "Quality",
     "qualityHint": "Lower quality makes smaller files.",

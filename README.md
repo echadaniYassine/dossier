@@ -15,10 +15,10 @@ Online forms for jobs, visas and universities often ask for "one PDF under 1 MB"
 
 | Tool | What it does |
 | --- | --- |
-| Images to PDF | Put photos and scans into one PDF, in the order you choose (drag, or the move buttons). Page size A4, Letter or fit to image, three margin sizes, and an optional target size. |
+| Images to PDF | Put photos and scans (including iPhone HEIC) into one PDF, in the order you choose (drag, or the move buttons). Page size A4, Letter or fit to image, three margin sizes, and an optional target size. |
 | Merge PDFs | Join several PDFs into one and reorder them. A password-protected file is flagged, not silently skipped. |
-| Shrink to a size | Compress an image or a PDF to stay under a limit you pick (500 KB, 1 MB, 2 MB or your own). If the limit can't be reached, it says so and suggests the smallest size it can reach. |
-| Convert images | PNG, JPG and WebP, with a quality slider for the lossy formats. |
+| Shrink to a size | Compress an image (PNG, JPG, WebP or HEIC) or a PDF to stay under a limit you pick (500 KB, 1 MB, 2 MB or your own). If the limit can't be reached, it says so and suggests the smallest size it can reach. HEIC photos always come out as JPG. |
+| Convert images | PNG, JPG and WebP, with a quality slider for the lossy formats. iPhone HEIC photos can be converted to any of the three. |
 
 ## How it works
 
@@ -78,7 +78,7 @@ scripts/             dictionary check, pdf.js asset copy
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The libraries keep their own licenses: pdf-lib (MIT), pdf.js (Apache-2.0), lucide-react (ISC).
+MIT, see [LICENSE](LICENSE). The libraries keep their own licenses: pdf-lib (MIT), pdf.js (Apache-2.0), lucide-react (ISC) and libheif-js (LGPL-3.0). libheif is loaded unmodified, as its own file, and only when a HEIC photo is added.
 
 ## Author
 

@@ -6,11 +6,16 @@
 // every object URL is released (URL.revokeObjectURL) when the file is
 // removed or the page closes.
 import { useCallback, useEffect, useRef, useState } from "react";
+import { isHeic } from "@/lib/heic-file";
+import { heicThumbnail } from "./heic-thumbnail";
 
 const THUMB_SIZE = 320;
 let nextId = 0;
 
 export async function imageThumbnail(file) {
+  // HEIC is decoded in a worker: most browsers can't open it, and decoding
+  // takes about a second, which would freeze the page.
+  if (isHeic(file)) return { preview: await heicThumbnail(file) };
   const probe = await createImageBitmap(file, { imageOrientation: "from-image" });
   const scale = Math.min(1, THUMB_SIZE / Math.max(probe.width, probe.height));
   const width = Math.max(1, Math.round(probe.width * scale));

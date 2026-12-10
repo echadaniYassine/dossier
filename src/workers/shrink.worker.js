@@ -9,6 +9,8 @@ import { PDFDocument } from "pdf-lib";
 import { findBestSettings } from "../lib/target-search";
 import { createImageEncoder, bitmapToJpeg } from "./lib/encode-image";
 import { openPdf, renderPage } from "./lib/pdf-render";
+import { toDecodable } from "./lib/heic";
+import { isHeic } from "../lib/heic-file";
 
 const PDF_OVERHEAD = 2_000;
 const PAGE_OVERHEAD = 1_000;
@@ -116,7 +118,7 @@ async function checkReadable(file) {
     return;
   }
   try {
-    (await createImageBitmap(file)).close();
+    (await createImageBitmap(await toDecodable(file))).close();
   } catch {
     throw Object.assign(new Error("decode"), { code: "decode" });
   }
@@ -127,7 +129,9 @@ self.onmessage = async (event) => {
   const post = (message, transfer) => self.postMessage(message, transfer ?? []);
 
   try {
-    if (file.size <= targetBytes) {
+    // A HEIC is always converted to JPG, even when it's already small
+    // enough: most upload forms don't accept HEIC.
+    if (file.size <= targetBytes && !isHeic(file)) {
       // Check the file opens before saying "upload it as it is".
       await checkReadable(file);
       post({ type: "already-under" });

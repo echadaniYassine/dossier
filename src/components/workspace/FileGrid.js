@@ -84,7 +84,7 @@ export default function FileGrid({ items, locale, labels, onMove, onRemove, disa
               item.broken ? "border-danger" : isOver ? "border-brand" : "border-line"
             } ${dragId === item.id ? "opacity-50" : ""} ${disabled || !reorderable ? "" : "sm:cursor-grab"}`}
           >
-            <div className="relative aspect-square w-20 shrink-0 bg-canvas sm:aspect-4/3 sm:w-full">
+            <div className="relative aspect-square w-20 shrink-0 overflow-hidden bg-canvas sm:aspect-4/3 sm:w-full">
               {item.url && (
                 /* A local thumbnail (blob: URL), so next/image doesn't apply here. */
                 /* eslint-disable-next-line @next/next/no-img-element */

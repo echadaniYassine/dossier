@@ -19,8 +19,11 @@ import { suggestTarget } from "@/lib/pdf/suggest-target";
 import { formatSize } from "@/lib/format-size";
 import { plural } from "@/lib/plural";
 import { t } from "@/lib/t";
+import { HEIC_ACCEPT, isHeic } from "@/lib/heic-file";
 
 const ACCEPTED = ["image/png", "image/jpeg", "image/webp"];
+// The file type alone isn't enough: Windows often gives .heic files no type.
+const isAccepted = (file) => ACCEPTED.includes(file.type) || isHeic(file);
 
 // Turbopack bundles the worker file it finds in this exact expression.
 const createWorker = () =>
@@ -43,8 +46,8 @@ export default function ImagesToPdfTool({ locale, ws, labels, job: jobLabels }) 
 
   function handleFiles(files) {
     if (job.state.status !== "running") job.reset();
-    const accepted = files.filter((file) => ACCEPTED.includes(file.type));
-    const rejected = files.filter((file) => !ACCEPTED.includes(file.type));
+    const accepted = files.filter(isAccepted);
+    const rejected = files.filter((file) => !isAccepted(file));
     if (accepted.length) add(accepted);
     const messages = [];
     if (accepted.length) messages.push(plural(ws.added, accepted.length, locale));
@@ -214,7 +217,7 @@ export default function ImagesToPdfTool({ locale, ws, labels, job: jobLabels }) 
           )}
           {!running && (
             <DropZone
-              accept={ACCEPTED.join(",")}
+              accept={[...ACCEPTED, ...HEIC_ACCEPT].join(",")}
               onFiles={handleFiles}
               title={ws.dropTitle}
               hint={ws.dropHint}
