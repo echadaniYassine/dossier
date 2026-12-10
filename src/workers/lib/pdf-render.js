@@ -65,16 +65,22 @@ export async function openPdf(bytes) {
 
 // Draws one page so that its longest side is `maxSide` pixels.
 // Returns an ImageBitmap (caller must close it) and the page size in points.
-export async function renderPage(doc, pageNumber, maxSide) {
+// With `transparent`, the page has no white paper behind it: areas where
+// the PDF draws nothing stay fully transparent.
+export async function renderPage(doc, pageNumber, maxSide, { transparent = false } = {}) {
   const page = await doc.getPage(pageNumber);
   const base = page.getViewport({ scale: 1 }); // 1 unit = 1 PDF point
   const scale = maxSide / Math.max(base.width, base.height);
   const viewport = page.getViewport({ scale });
   const canvas = new OffscreenCanvas(Math.ceil(viewport.width), Math.ceil(viewport.height));
   const context = canvas.getContext("2d");
-  context.fillStyle = "white";
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  await page.render({ canvas, canvasContext: context, viewport }).promise;
+  if (!transparent) {
+    context.fillStyle = "white";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  // pdf.js paints its own background first; a fully transparent colour leaves the canvas empty.
+  const background = transparent ? "rgba(0, 0, 0, 0)" : undefined;
+  await page.render({ canvas, canvasContext: context, viewport, background }).promise;
   const bitmap = canvas.transferToImageBitmap();
   page.cleanup();
   return { bitmap, width: bitmap.width, height: bitmap.height, pointWidth: base.width, pointHeight: base.height };

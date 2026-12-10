@@ -283,8 +283,9 @@
     "resolution": "Resolution",
     "screen": "150 dpi · screen",
     "print": "300 dpi · print",
-    "jpgNote": "JPG makes smaller files, good for scans and photos. 150 dpi is enough for most online forms.",
-    "pngNote": "PNG keeps text sharp but makes bigger files. 150 dpi is enough for most online forms.",
+    "transparent": "Transparent background",
+    "transparentHint": "Removes the white around the content. White inside it is kept.",
+    "jpgNote": "JPG makes smaller files, good for scans and photos. JPG can’t be transparent: choose PNG for a transparent background. 150 dpi is enough for most online forms.",    "pngNote": "PNG keeps text sharp but makes bigger files. 150 dpi is enough for most online forms.",
     "create": "Convert pages",
     "createCount": {
       "one": "Convert {count} page",
@@ -298,6 +299,8 @@
     "downloadAll": "Download all {count} files",
     "nextTitle": "Need an image under a size limit?",
     "nextLink": "Shrink to a size",
-    "unknownError": "Something went wrong while converting {name}. Try again, or choose the lower resolution."
+    "unknownError": "Something went wrong while converting {name}. Try again, or choose the lower resolution.",
+    "trim": "Trim white margins",
+    "trimHint": "Crop each image to its content, so the white page border is removed."
   }
 }

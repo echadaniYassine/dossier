@@ -283,8 +283,9 @@
     "resolution": "Résolution",
     "screen": "150 dpi · écran",
     "print": "300 dpi · impression",
-    "jpgNote": "Le JPG donne des fichiers plus légers, adaptés aux scans et aux photos. 150 dpi suffisent pour la plupart des formulaires en ligne.",
-    "pngNote": "Le PNG garde un texte net mais donne des fichiers plus lourds. 150 dpi suffisent pour la plupart des formulaires en ligne.",
+    "transparent": "Fond transparent",
+    "transparentHint": "Supprime le blanc autour du contenu. Le blanc à l’intérieur est conservé.",
+    "jpgNote": "Le JPG donne des fichiers plus légers, adaptés aux scans et aux photos. Il ne gère pas la transparence : choisissez PNG pour un fond transparent. 150 dpi suffisent pour la plupart des formulaires en ligne.",    "pngNote": "Le PNG garde un texte net mais donne des fichiers plus lourds. 150 dpi suffisent pour la plupart des formulaires en ligne.",
     "create": "Convertir les pages",
     "createCount": {
       "one": "Convertir {count} page",
@@ -298,6 +299,8 @@
     "downloadAll": "Tout télécharger ({count} fichiers)",
     "nextTitle": "Besoin d’une image sous une taille limite ?",
     "nextLink": "Réduire à une taille",
-    "unknownError": "Un problème est survenu lors de la conversion de {name}. Réessayez, ou choisissez la résolution la plus basse."
+    "unknownError": "Un problème est survenu lors de la conversion de {name}. Réessayez, ou choisissez la résolution la plus basse.",
+    "trim": "Rogner les marges blanches",
+    "trimHint": "Recadre chaque image sur son contenu, sans la bordure blanche de la page."
   }
 }
