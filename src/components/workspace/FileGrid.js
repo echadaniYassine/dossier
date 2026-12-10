@@ -26,7 +26,7 @@ function IconButton({ label, onClick, disabled, children }) {
   );
 }
 
-export default function FileGrid({ items, locale, labels, onMove, onRemove, disabled }) {
+export default function FileGrid({ items, locale, labels, onMove, onRemove, disabled, details, reorderable = true }) {
   const [dragId, setDragId] = useState(null);
   const [overIndex, setOverIndex] = useState(null);
 
@@ -38,7 +38,7 @@ export default function FileGrid({ items, locale, labels, onMove, onRemove, disa
         return (
           <li
             key={item.id}
-            draggable={!disabled}
+            draggable={reorderable && !disabled}
             onDragStart={(event) => {
               event.dataTransfer.setData(DRAG_TYPE, item.id);
               event.dataTransfer.effectAllowed = "move";
@@ -64,7 +64,7 @@ export default function FileGrid({ items, locale, labels, onMove, onRemove, disa
             }}
             className={`flex items-center overflow-hidden rounded-3xl border bg-surface sm:flex-col sm:items-stretch ${
               item.broken ? "border-danger" : isOver ? "border-brand" : "border-line"
-            } ${dragId === item.id ? "opacity-50" : ""} ${disabled ? "" : "sm:cursor-grab"}`}
+            } ${dragId === item.id ? "opacity-50" : ""} ${disabled || !reorderable ? "" : "sm:cursor-grab"}`}
           >
             <div className="relative aspect-square w-20 shrink-0 bg-canvas sm:aspect-4/3 sm:w-full">
               {item.url && (
@@ -85,16 +85,22 @@ export default function FileGrid({ items, locale, labels, onMove, onRemove, disa
             <div className="flex min-w-0 flex-1 items-center gap-1 p-2 pl-3 sm:pl-4">
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium" title={name}>{name}</p>
-                <p className="text-sm text-muted tabular-nums">{formatSize(item.file.size, locale)}</p>
+                <p className="text-sm text-muted tabular-nums">
+                  {[formatSize(item.file.size, locale), details?.(item)].filter(Boolean).join(" · ")}
+                </p>
               </div>
-              <IconButton label={t(labels.moveUp, { name })} onClick={() => onMove(item, index - 1)} disabled={disabled || index === 0}>
-                <ChevronUp aria-hidden="true" className="size-5 sm:hidden" strokeWidth={2} />
-                <ChevronLeft aria-hidden="true" className="hidden size-5 sm:block" strokeWidth={2} />
-              </IconButton>
-              <IconButton label={t(labels.moveDown, { name })} onClick={() => onMove(item, index + 1)} disabled={disabled || index === items.length - 1}>
-                <ChevronDown aria-hidden="true" className="size-5 sm:hidden" strokeWidth={2} />
-                <ChevronRight aria-hidden="true" className="hidden size-5 sm:block" strokeWidth={2} />
-              </IconButton>
+              {reorderable && (
+                <>
+                  <IconButton label={t(labels.moveUp, { name })} onClick={() => onMove(item, index - 1)} disabled={disabled || index === 0}>
+                    <ChevronUp aria-hidden="true" className="size-5 sm:hidden" strokeWidth={2} />
+                    <ChevronLeft aria-hidden="true" className="hidden size-5 sm:block" strokeWidth={2} />
+                  </IconButton>
+                  <IconButton label={t(labels.moveDown, { name })} onClick={() => onMove(item, index + 1)} disabled={disabled || index === items.length - 1}>
+                    <ChevronDown aria-hidden="true" className="size-5 sm:hidden" strokeWidth={2} />
+                    <ChevronRight aria-hidden="true" className="hidden size-5 sm:block" strokeWidth={2} />
+                  </IconButton>
+                </>
+              )}
               <IconButton label={t(labels.remove, { name })} onClick={() => onRemove(item)} disabled={disabled}>
                 <X aria-hidden="true" className="size-5" strokeWidth={2} />
               </IconButton>

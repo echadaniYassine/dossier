@@ -135,7 +135,9 @@
     "alreadyUnderBody": "{name} is {fileSize}, so there’s nothing to shrink. You can upload the original as it is.",
     "chooseAnother": "Choose another file",
     "starting": "Opening your files…",
-    "readyImageTitle": "Your image is ready"
+    "readyImageTitle": "Your image is ready",
+    "merging": "Adding document {current} of {total}…",
+    "converting": "Converting image {current} of {total}…"
   },
   "shrink": {
     "title": "Shrink to a size",
@@ -153,5 +155,42 @@
     "targetHint": "The result will be smaller than this",
     "selected": "Your file",
     "unknownError": "Something went wrong while shrinking {name}. Try again, or try a smaller file."
+  },
+  "merge": {
+    "title": "Merge PDFs",
+    "description": "Join several PDFs into a single document, in the order you want. Files stay on your device.",
+    "dropTitle": "Drop PDFs here or choose files",
+    "dropHint": "PDF files · nothing is uploaded",
+    "create": "Merge PDFs",
+    "pagesTotal": {
+      "one": "{count} page in total",
+      "other": "{count} pages in total"
+    },
+    "note": "Pages are copied as they are: the text stays selectable and nothing is compressed.",
+    "needTwo": "Add at least two PDFs to merge.",
+    "fileName": "merged.pdf",
+    "readyTitle": "Your merged PDF is ready",
+    "nextTitle": "Need it under a size limit?",
+    "nextLink": "Shrink to a size"
+  },
+  "convert": {
+    "title": "Convert images",
+    "description": "Switch images between PNG, JPG and WebP. Files stay on your device.",
+    "dropTitle": "Drop images here or choose files",
+    "dropHint": "PNG, JPG, WebP · nothing is uploaded",
+    "format": "Convert to",
+    "quality": "Quality",
+    "qualityHint": "Lower quality makes smaller files.",
+    "pngNote": "PNG keeps every pixel, so there’s no quality setting. Files are often bigger.",
+    "jpgNote": "JPG has no transparency: transparent areas become white.",
+    "create": "Convert",
+    "readyTitle": {
+      "one": "Your image is ready",
+      "other": "Your {count} images are ready"
+    },
+    "downloadFile": "Download {name}",
+    "unsupported": "This browser can’t create {format} files. Try Chrome, Edge or Firefox, or pick another format.",
+    "nextTitle": "Need them in one PDF?",
+    "nextLink": "Images to PDF"
   }
 }

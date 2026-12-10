@@ -1,14 +1,16 @@
 "use client";
-// Custom hook: the list of files the user added, each with a small thumbnail.
-// Thumbnails are decoded at ~320 px, not full size, so 50 phone photos don't
-// fill the memory. Every object URL we create is released
-// (URL.revokeObjectURL) when the file is removed or the page closes.
+// Custom hook: the list of files the user added, each with a small preview.
+// `describe(file)` makes the preview: by default a ~320 px image thumbnail
+// (so 50 phone photos don't fill the memory); the Merge tool passes its own
+// that renders page 1 of a PDF. Previews are made one after another, and
+// every object URL is released (URL.revokeObjectURL) when the file is
+// removed or the page closes.
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const THUMB_SIZE = 320;
 let nextId = 0;
 
-async function makeThumbnail(file) {
+export async function imageThumbnail(file) {
   const probe = await createImageBitmap(file, { imageOrientation: "from-image" });
   const scale = Math.min(1, THUMB_SIZE / Math.max(probe.width, probe.height));
   const width = Math.max(1, Math.round(probe.width * scale));
@@ -23,39 +25,45 @@ async function makeThumbnail(file) {
   const canvas = new OffscreenCanvas(width, height);
   canvas.getContext("2d").drawImage(bitmap, 0, 0);
   bitmap.close();
-  const blob = await canvas.convertToBlob({ type: "image/webp", quality: 0.8 });
-  return URL.createObjectURL(blob);
+  return { preview: await canvas.convertToBlob({ type: "image/webp", quality: 0.8 }) };
 }
 
-export function useFileList() {
+export function useFileList({ describe = imageThumbnail } = {}) {
   const [items, setItems] = useState([]);
   const urls = useRef(new Set());
   const alive = useRef(true);
+  const queue = useRef(Promise.resolve());
 
-  const add = useCallback((files) => {
-    const created = files.map((file) => {
-      nextId += 1;
-      return { id: `f${nextId}`, file, url: null, broken: false };
-    });
-    setItems((current) => [...current, ...created]);
+  const add = useCallback(
+    (files) => {
+      const created = files.map((file) => {
+        nextId += 1;
+        return { id: `f${nextId}`, file, url: null, pages: null, broken: false, error: null };
+      });
+      setItems((current) => [...current, ...created]);
 
-    // Make thumbnails one after another (not all at once) to limit memory.
-    (async () => {
+      // Queue the previews so only one is being made at a time.
       for (const item of created) {
-        let patch;
-        try {
-          const url = await makeThumbnail(item.file);
-          if (!alive.current) return URL.revokeObjectURL(url);
-          urls.current.add(url);
-          patch = { url };
-        } catch {
-          patch = { broken: true }; // the file couldn't be decoded
-        }
-        setItems((current) => current.map((entry) => (entry.id === item.id ? { ...entry, ...patch } : entry)));
+        queue.current = queue.current.then(async () => {
+          if (!alive.current) return;
+          let patch;
+          try {
+            const { preview, pages } = await describe(item.file);
+            const url = URL.createObjectURL(preview);
+            urls.current.add(url);
+            patch = { url, pages: pages ?? null };
+          } catch (error) {
+            patch = { broken: true, error: error?.code ?? "decode" };
+          }
+          if (alive.current) {
+            setItems((current) => current.map((entry) => (entry.id === item.id ? { ...entry, ...patch } : entry)));
+          }
+        });
       }
-    })();
-    return created;
-  }, []);
+      return created;
+    },
+    [describe]
+  );
 
   const remove = useCallback((id) => {
     setItems((current) => {

@@ -7,12 +7,14 @@ function describe(progress, labels) {
   if (progress.phase === "optimize") return t(labels.optimizing, { pass: progress.pass });
   if (progress.phase === "prepare") return t(labels.preparing, progress);
   if (progress.phase === "build") return t(labels.building, progress);
+  if (progress.phase === "merge") return t(labels.merging, progress);
+  if (progress.phase === "convert") return t(labels.converting, progress);
   return labels.starting;
 }
 
 export default function JobProgress({ progress, labels, onCancel }) {
   // The search phase has no known end, so the bar is indeterminate (no value).
-  const value = progress.phase === "prepare" || progress.phase === "build" ? progress.current / progress.total : null;
+  const value = progress.total ? progress.current / progress.total : null;
   const text = describe(progress, labels);
 
   return (

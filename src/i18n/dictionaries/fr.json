@@ -135,7 +135,9 @@
     "alreadyUnderBody": "{name} fait {fileSize} : rien à réduire. Vous pouvez envoyer l’original tel quel.",
     "chooseAnother": "Choisir un autre fichier",
     "starting": "Ouverture de vos fichiers…",
-    "readyImageTitle": "Votre image est prête"
+    "readyImageTitle": "Votre image est prête",
+    "merging": "Ajout du document {current} sur {total}…",
+    "converting": "Conversion de l’image {current} sur {total}…"
   },
   "shrink": {
     "title": "Réduire à une taille",
@@ -153,5 +155,42 @@
     "targetHint": "Le résultat sera plus léger que cette taille",
     "selected": "Votre fichier",
     "unknownError": "Un problème est survenu pendant la réduction de {name}. Réessayez, ou essayez avec un fichier plus léger."
+  },
+  "merge": {
+    "title": "Fusionner des PDF",
+    "description": "Assemblez plusieurs PDF en un seul document, dans l’ordre voulu. Les fichiers restent sur votre appareil.",
+    "dropTitle": "Déposez vos PDF ici ou choisissez des fichiers",
+    "dropHint": "Fichiers PDF · rien n’est envoyé",
+    "create": "Fusionner les PDF",
+    "pagesTotal": {
+      "one": "{count} page au total",
+      "other": "{count} pages au total"
+    },
+    "note": "Les pages sont copiées telles quelles : le texte reste sélectionnable et rien n’est compressé.",
+    "needTwo": "Ajoutez au moins deux PDF à fusionner.",
+    "fileName": "fusion.pdf",
+    "readyTitle": "Votre PDF fusionné est prêt",
+    "nextTitle": "Besoin de le faire passer sous une taille limite ?",
+    "nextLink": "Réduire à une taille"
+  },
+  "convert": {
+    "title": "Convertir des images",
+    "description": "Passez vos images de PNG, JPG ou WebP à un autre format. Les fichiers restent sur votre appareil.",
+    "dropTitle": "Déposez vos images ici ou choisissez des fichiers",
+    "dropHint": "PNG, JPG, WebP · rien n’est envoyé",
+    "format": "Convertir en",
+    "quality": "Qualité",
+    "qualityHint": "Une qualité plus basse donne des fichiers plus légers.",
+    "pngNote": "Le PNG garde chaque pixel : pas de réglage de qualité. Les fichiers sont souvent plus lourds.",
+    "jpgNote": "Le JPG ne gère pas la transparence : les zones transparentes deviennent blanches.",
+    "create": "Convertir",
+    "readyTitle": {
+      "one": "Votre image est prête",
+      "other": "Vos {count} images sont prêtes"
+    },
+    "downloadFile": "Télécharger {name}",
+    "unsupported": "Ce navigateur ne sait pas créer de fichiers {format}. Essayez Chrome, Edge ou Firefox, ou choisissez un autre format.",
+    "nextTitle": "Besoin de les regrouper dans un PDF ?",
+    "nextLink": "Images en PDF"
   }
 }
